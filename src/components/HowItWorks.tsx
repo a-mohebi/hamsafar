@@ -1,0 +1,37 @@
+import { siteContent } from '../content/site'
+import { toPersianDigits } from '../utils/digits'
+import { icons } from './Icons'
+
+export function HowItWorks() {
+  const { howItWorks } = siteContent
+
+  return (
+    <section id={howItWorks.id} className="section">
+      <div className="container">
+        <header className="section__header">
+          <h2 className="section__title">{howItWorks.title}</h2>
+          <p className="section__description">{howItWorks.description}</p>
+        </header>
+        <ol className="steps">
+          {howItWorks.steps.map((step, index) => {
+            const StepIcon = icons[step.icon]
+
+            return (
+              <li key={step.title} className="step">
+                <span className="step__icon">
+                  <StepIcon />
+                  <span className="step__number" aria-hidden="true">
+                    {toPersianDigits(index + 1)}
+                  </span>
+                </span>
+                <h3 className="step__title">{step.title}</h3>
+                <p className="step__description">{step.description}</p>
+              </li>
+            )
+          })}
+        </ol>
+        <p className="section__note">{howItWorks.note}</p>
+      </div>
+    </section>
+  )
+}
