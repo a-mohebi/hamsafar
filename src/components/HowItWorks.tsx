@@ -8,7 +8,8 @@ export function HowItWorks() {
   return (
     <section id={howItWorks.id} className="section">
       <div className="container">
-        <header className="section__header">
+        <header className="section__header" data-reveal>
+          <span className="section__index" aria-hidden="true">۰۳</span>
           <h2 className="section__title">{howItWorks.title}</h2>
           <p className="section__description">{howItWorks.description}</p>
         </header>
@@ -17,7 +18,7 @@ export function HowItWorks() {
             const StepIcon = icons[step.icon]
 
             return (
-              <li key={step.title} className="step">
+              <li key={step.title} className="step" data-reveal>
                 <span className="step__icon">
                   <StepIcon />
                   <span className="step__number" aria-hidden="true">

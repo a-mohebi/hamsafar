@@ -1,14 +1,121 @@
 <!doctype html>
-<html lang="fa" dir="rtl" id="top">
+<html lang="fa-IR" dir="rtl" id="top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#173B67" />
+    <meta name="theme-color" content="#0a1a2b" />
     <meta
       name="description"
-      content="همسفر یک پلتفرم گردشگری هوشمند است که به شما کمک می‌کند مقصدهای جدید را کشف کنید، خدمات موردنیاز سفر را پیدا کنید و برنامه سفر خود را ساده‌تر مدیریت کنید."
+      content="همسفر یک سامانه گردشگری هوشمند است: کشف مقصد، جست‌وجوی بلیت و اقامتگاه، برنامه‌ریزی و مدیریت هزینه‌های سفر و پیدا کردن همسفر، همه در یک پلتفرم."
     />
-    <title>همسفر | همسفر بهترین همسفر</title>
+    <title>همسفر | سامانه هوشمند سفر، رزرو و برنامه‌ریزی سفر</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/images/hero.webp" fetchpriority="high" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="همسفر" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:title" content="همسفر | سامانه هوشمند سفر، رزرو و برنامه‌ریزی سفر" />
+    <meta
+      property="og:description"
+      content="کشف مقصد، دسترسی به خدمات سفر، برنامه‌ریزی و مدیریت هزینه‌ها و پیدا کردن همسفر؛ همه در یک پلتفرم گردشگری هوشمند."
+    />
+    <meta property="og:image" content="/images/hero.webp" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
+    <meta property="og:image:alt" content="کاراکتر گردشگر همسفر در کنار گوشی هوشمند با نقشه ایران" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="همسفر | سامانه هوشمند سفر، رزرو و برنامه‌ریزی سفر" />
+    <meta
+      name="twitter:description"
+      content="کشف مقصد، دسترسی به خدمات سفر، برنامه‌ریزی و مدیریت هزینه‌ها و پیدا کردن همسفر؛ همه در یک پلتفرم گردشگری هوشمند."
+    />
+    <meta name="twitter:image" content="/images/hero.webp" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "#organization",
+            "name": "همسفر",
+            "slogan": "همسفر، بهترین همسفر",
+            "description": "همسفر یک پلتفرم گردشگری هوشمند است که کشف مقصد، دسترسی به خدمات سفر و برنامه‌ریزی سفر را در یک جا گرد هم می‌آورد.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "/favicon.svg"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "همسفر",
+            "inLanguage": "fa-IR",
+            "description": "سامانه هوشمند سفر برای کشف مقصد، جست‌وجوی خدمات سفر، برنامه‌ریزی سفر و پیدا کردن همسفر.",
+            "publisher": { "@id": "#organization" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "#faq",
+            "inLanguage": "fa-IR",
+            "name": "سؤالات متداول همسفر",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "همسفر چیست؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "همسفر یک پلتفرم گردشگری هوشمند است که با هدف ساده‌تر کردن کشف مقصد، دسترسی به خدمات و برنامه‌ریزی سفر طراحی می‌شود."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا همسفر فقط برای رزرو بلیت و اقامتگاه است؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "خیر. هدف همسفر فراتر از دسترسی به خدمات سفر است و حوزه‌هایی مانند کشف مقصد، مدیریت سفر، دستیار هوشمند و ارتباط میان مسافران را نیز در بر می‌گیرد."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا خرید بلیت و رزرو اقامتگاه مستقیماً در همسفر انجام می‌شود؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "در طرح فعلی، همسفر کاربر را برای تکمیل خرید یا رزرو به صفحه ارائه‌دهنده خدمت هدایت می‌کند."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا می‌توانم از طریق همسفر همسفر پیدا کنم؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "یکی از قابلیت‌های پیش‌بینی‌شده همسفر، انتشار درخواست همراهی و پیدا کردن افراد علاقه‌مند به سفرهای مشترک است."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا کاربران می‌توانند تور برگزار کنند؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "در طرح همسفر، برگزارکنندگان واجد شرایط می‌توانند با تهیه اشتراک ویژه، تور خود را منتشر کنند و امکان ثبت‌نام و پرداخت آنلاین برای آن فراهم شود."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "آیا همسفر در حال حاضر قابل استفاده است؟",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "همسفر در مرحله طراحی و توسعه اولیه قرار دارد. اطلاعات مربوط به زمان عرضه و دسترسی عمومی پس از نهایی شدن اعلام خواهد شد."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

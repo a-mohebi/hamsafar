@@ -1,16 +1,60 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { siteContent } from '../content/site'
-import { CloseIcon, MenuIcon } from './Icons'
+import { CloseIcon, LogoMarkIcon, MenuIcon } from './Icons'
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState('')
+  const [progress, setProgress] = useState(0)
   const { brand, nav } = siteContent
+
+  useEffect(() => {
+    const targets = nav.links
+      .map((link) => document.querySelector<HTMLElement>(link.href))
+      .filter((target): target is HTMLElement => target !== null)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+
+    targets.forEach((target) => observer.observe(target))
+
+    let frame = 0
+    const onScroll = () => {
+      if (frame !== 0) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0)
+      })
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (frame !== 0) window.cancelAnimationFrame(frame)
+    }
+  }, [nav.links])
 
   return (
     <header className="navbar">
       <div className="container navbar__inner">
         <a className="brand" href="#top">
-          {brand.logo && <img className="brand__logo" src={brand.logo.src} alt="" />}
+          {brand.logo ? (
+            <img className="brand__logo" src={brand.logo.src} alt="" />
+          ) : (
+            <span className="brand__mark" aria-hidden="true">
+              <LogoMarkIcon />
+            </span>
+          )}
           <span className="brand__name">{brand.name}</span>
         </a>
 
@@ -29,7 +73,11 @@ export function Navbar() {
           <ul className="navbar__links">
             {nav.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} onClick={() => setIsOpen(false)}>
+                <a
+                  href={link.href}
+                  aria-current={activeHref === link.href ? 'true' : undefined}
+                  onClick={() => setIsOpen(false)}
+                >
                   {link.label}
                 </a>
               </li>
@@ -44,6 +92,9 @@ export function Navbar() {
           </a>
         </nav>
       </div>
+      <span className="navbar__progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${progress})` }} />
+      </span>
     </header>
   )
 }

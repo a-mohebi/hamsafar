@@ -5,6 +5,11 @@ export function Hero() {
 
   return (
     <section className="hero">
+      <div className="hero__backdrop" aria-hidden="true">
+        <span className="hero__glow hero__glow--azure" />
+        <span className="hero__glow hero__glow--gold" />
+        <span className="hero__grid" />
+      </div>
       <div className={`container hero__inner${hero.image ? ' hero__inner--with-media' : ''}`}>
         <div className="hero__content">
           <p className="hero__slogan">{hero.slogan}</p>
@@ -21,6 +26,11 @@ export function Hero() {
               </a>
             ))}
           </div>
+          <ul className="hero__meta">
+            {hero.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
         </div>
         {hero.image && (
           <div className="hero__media">

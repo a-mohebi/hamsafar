@@ -8,8 +8,11 @@ import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
+import { useReveal } from './hooks/useReveal'
 
 export function App() {
+  useReveal()
+
   return (
     <>
       <a className="skip-link" href="#main">

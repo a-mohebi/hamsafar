@@ -7,7 +7,8 @@ export function About() {
   return (
     <section id={about.id} className="section">
       <div className="container">
-        <header className="section__header">
+        <header className="section__header" data-reveal>
+          <span className="section__index" aria-hidden="true">۰۱</span>
           <h2 className="section__title">{about.title}</h2>
         </header>
         <div className={`about__intro${about.image ? ' about__intro--with-media' : ''}`}>
@@ -30,7 +31,7 @@ export function About() {
         </div>
         <ol className="pillars">
           {about.pillars.map((pillar, index) => (
-            <li key={pillar.title} className="pillar">
+            <li key={pillar.title} className="pillar" data-reveal>
               <span className="pillar__number" aria-hidden="true">
                 {toPersianDigits(index + 1)}
               </span>

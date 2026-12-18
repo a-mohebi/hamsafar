@@ -5,15 +5,16 @@ export function Benefits() {
   const { benefits } = siteContent
 
   return (
-    <section id={benefits.id} className="section">
+    <section id={benefits.id} className="section section--dark">
       <div className="container">
-        <header className="section__header">
+        <header className="section__header" data-reveal>
+          <span className="section__index" aria-hidden="true">۰۵</span>
           <h2 className="section__title">{benefits.title}</h2>
           <p className="section__description">{benefits.description}</p>
         </header>
         <ul className="benefits">
           {benefits.items.map((item) => (
-            <li key={item.title} className="benefit">
+            <li key={item.title} className="benefit" data-reveal>
               <span className="benefit__icon">
                 <CheckIcon />
               </span>

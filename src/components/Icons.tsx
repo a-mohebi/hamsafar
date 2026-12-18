@@ -147,6 +147,24 @@ export function CloseIcon(props: IconProps) {
   )
 }
 
+export function PlusIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  )
+}
+
+export function LogoMarkIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="12" cy="12" r="8.2" />
+      <path d="M12 3.8c2.6 2.6 2.6 13.8 0 16.4M12 3.8c-2.6 2.6-2.6 13.8 0 16.4M3.9 12h16.2" />
+      <path d="M15.6 8.4l-1.9 5.3-5.3 1.9 1.9-5.3z" />
+    </Icon>
+  )
+}
+
 export const icons = {
   mapPin: MapPinIcon,
   ticket: TicketIcon,
@@ -162,6 +180,7 @@ export const icons = {
   chevron: ChevronIcon,
   menu: MenuIcon,
   close: CloseIcon,
+  plus: PlusIcon,
 }
 
 export type IconName = keyof typeof icons

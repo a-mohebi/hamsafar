@@ -6,7 +6,7 @@ export function Closing() {
   return (
     <section className="section closing">
       <div className={`container closing__inner${closing.image ? ' closing__inner--with-media' : ''}`}>
-        <div className="closing__content">
+        <div className="closing__content" data-reveal>
           <span className="closing__accent" aria-hidden="true" />
           <h2 className="closing__title">{closing.title}</h2>
           {closing.paragraphs.map((paragraph) => (

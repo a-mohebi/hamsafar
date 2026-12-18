@@ -25,6 +25,7 @@ export type SiteContent = {
     slogan: string
     paragraphs: string[]
     actions: Action[]
+    highlights: string[]
     image: ImageAsset | null
   }
   about: {
@@ -110,6 +111,7 @@ export const siteContent: SiteContent = {
       { label: 'آشنایی با قابلیت‌ها', href: '#features', variant: 'primary' },
       { label: 'همسفر چیست؟', href: '#about', variant: 'secondary' },
     ],
+    highlights: ['کشف مقصد', 'برنامه‌ریزی سفر', 'دستیار هوشمند', 'پیدا کردن همسفر'],
     image: {
       src: '/images/hero.webp',
       alt: 'کاراکتر کره‌زمین گردشگر همسفر با کلاه و کوله‌پشتی نارنجی، در کنار گوشی هوشمندی که نقشه ایران و مسیر سفر را نشان می‌دهد',
