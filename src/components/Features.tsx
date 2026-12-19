@@ -1,23 +1,26 @@
 import { siteContent } from '../content/site'
 import { toPersianDigits } from '../utils/digits'
-import { icons } from './Icons'
+import { CheckIcon, InfoIcon, icons } from './Icons'
 
 export function Features() {
   const { features } = siteContent
 
   return (
-    <section id={features.id} className="section section--muted">
+    <section id={features.id} className="section section--paper">
       <div className="container">
         <header className="section__header" data-reveal>
-          <span className="section__index" aria-hidden="true">۰۲</span>
+          <span className="section__index" aria-hidden="true">{features.index}</span>
           <h2 className="section__title">{features.title}</h2>
           <p className="section__description">{features.description}</p>
         </header>
-        <ul className="cards">
+        <ul className="bento features-grid">
           {features.items.map((item, index) => {
             const ItemIcon = icons[item.icon]
             return (
-              <li key={item.title} className="card feature" data-reveal>
+              <li key={item.title} className={`card feature feature--${index + 1}`} data-reveal>
+                <span className="feature__ghost" aria-hidden="true">
+                  <ItemIcon />
+                </span>
                 <div className="feature__head">
                   <span className="icon-badge">
                     <ItemIcon />
@@ -30,10 +33,18 @@ export function Features() {
                 <p className="card__description">{item.description}</p>
                 <ul className="feature__points">
                   {item.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point}>
+                      <CheckIcon className="feature__check" />
+                      <span>{point}</span>
+                    </li>
                   ))}
                 </ul>
-                {item.note && <p className="feature__note">{item.note}</p>}
+                {item.note && (
+                  <p className="feature__note">
+                    <InfoIcon className="feature__note-icon" />
+                    <span>{item.note}</span>
+                  </p>
+                )}
               </li>
             )
           })}

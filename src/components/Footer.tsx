@@ -1,5 +1,5 @@
 import { siteContent } from '../content/site'
-import { LogoMarkIcon } from './Icons'
+import { ArrowUpIcon, LogoMarkIcon } from './Icons'
 
 export function Footer() {
   const { brand, footer } = siteContent
@@ -21,15 +21,23 @@ export function Footer() {
             </a>
             <p className="footer__slogan">{brand.slogan}</p>
           </div>
-          <ul className="footer__links">
-            {footer.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
-              </li>
-            ))}
-          </ul>
+          <nav className="footer__nav" aria-label="ناوبری پانویس">
+            <ul className="footer__links">
+              {footer.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <a className="footer__top" href="#top">
+            بازگشت به بالای صفحه
+            <ArrowUpIcon className="footer__top-icon" />
+          </a>
         </div>
-        <p className="footer__copyright">{footer.copyright}</p>
+        <div className="footer__base">
+          <p className="footer__copyright">{footer.copyright}</p>
+        </div>
       </div>
     </footer>
   )

@@ -6,10 +6,10 @@ export function HowItWorks() {
   const { howItWorks } = siteContent
 
   return (
-    <section id={howItWorks.id} className="section">
+    <section id={howItWorks.id} className="section how">
       <div className="container">
         <header className="section__header" data-reveal>
-          <span className="section__index" aria-hidden="true">۰۳</span>
+          <span className="section__index" aria-hidden="true">{howItWorks.index}</span>
           <h2 className="section__title">{howItWorks.title}</h2>
           <p className="section__description">{howItWorks.description}</p>
         </header>
@@ -19,8 +19,10 @@ export function HowItWorks() {
 
             return (
               <li key={step.title} className="step" data-reveal>
-                <span className="step__icon">
-                  <StepIcon />
+                <span className="step__marker">
+                  <span className="step__icon" aria-hidden="true">
+                    <StepIcon />
+                  </span>
                   <span className="step__number" aria-hidden="true">
                     {toPersianDigits(index + 1)}
                   </span>

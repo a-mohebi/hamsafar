@@ -1,26 +1,34 @@
 :root {
   interpolate-size: allow-keywords;
 
-  --color-ink: #0a1a2b;
-  --color-navy: #123c63;
-  --color-navy-strong: #0b2439;
-  --color-azure: #1673bd;
-  --color-azure-bright: #38a8f0;
-  --color-ice: #f2f9ff;
-  --color-ice-strong: #e2f1fd;
-  --color-gold: #f3b642;
+  /* پالت برند: سرمه‌ای، آبی، آبی روشن، طلایی از سند + کرم/شنی گرم برای سطح‌های مکمل */
+  --color-ink: #0a2138;
+  --color-ink-deep: #071829;
+  --color-navy: #173b67;
+  --color-navy-deep: #0f2c4f;
+  --color-azure: #168bd2;
+  --color-azure-deep: #0f6da8;
+  --color-azure-bright: #63c2f2;
+  --color-sky: #ddf1ff;
+  --color-ice: #f2f8fd;
+  --color-paper: #fbf8f2;
+  --color-cream: #f7f1e6;
+  --color-sand: #ece1cf;
+  --color-gold: #f5b82e;
+  --color-gold-deep: #8c5a00;
+  --color-gold-soft: #fff4d6;
   --color-white: #ffffff;
-  --color-text: #4b5d70;
-  --color-text-strong: #16293b;
+  --color-text: #526174;
+  --color-text-strong: #213a55;
 
-  --color-border: rgba(16, 42, 69, 0.1);
+  --color-border: rgba(16, 42, 69, 0.09);
   --color-border-strong: rgba(16, 42, 69, 0.16);
-  --color-border-invert: rgba(255, 255, 255, 0.14);
+  --color-border-invert: rgba(255, 255, 255, 0.12);
 
   --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
 
-  --text-display: clamp(2.05rem, 4.6vw, 3.85rem);
-  --text-h2: clamp(1.6rem, 3vw, 2.4rem);
+  --text-display: clamp(2.3rem, 5vw, 4.35rem);
+  --text-h2: clamp(1.7rem, 3.2vw, 2.6rem);
   --text-h3: 1.125rem;
   --text-body: 1rem;
   --text-small: 0.9375rem;
@@ -36,22 +44,26 @@
   --space-8: 4rem;
 
   --radius-sm: 0.75rem;
-  --radius-control: 0.875rem;
-  --radius-card: 1.375rem;
+  --radius-control: 1rem;
+  --radius-card: 1.5rem;
+  --radius-xl: 1.9rem;
   --radius-pill: 999px;
 
-  --shadow-card: 0 1px 2px rgba(10, 26, 43, 0.04), 0 18px 40px -24px rgba(10, 26, 43, 0.25);
-  --shadow-card-hover: 0 2px 6px rgba(10, 26, 43, 0.05), 0 28px 60px -28px rgba(10, 26, 43, 0.32);
-  --shadow-dark: 0 30px 70px -30px rgba(0, 0, 0, 0.6);
+  --shadow-card: 0 1px 2px rgba(10, 33, 56, 0.04), 0 18px 40px -28px rgba(10, 33, 56, 0.28);
+  --shadow-lift: 0 2px 8px rgba(10, 33, 56, 0.05), 0 30px 60px -30px rgba(10, 33, 56, 0.4);
+  --shadow-pill: 0 14px 34px -22px rgba(10, 33, 56, 0.55);
+  --shadow-dark: 0 40px 80px -36px rgba(3, 12, 24, 0.65);
 
   --container-width: 76rem;
   --gutter: clamp(1.15rem, 4vw, 2rem);
-  --section-space: clamp(4rem, 8vw, 7rem);
-  --navbar-height: 4.5rem;
+  --section-space: clamp(4.25rem, 8vw, 7rem);
+  --navbar-height: 4.75rem;
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @media (max-width: 640px) {
   :root {
-    --navbar-height: 4rem;
+    --navbar-height: 4.25rem;
   }
 }

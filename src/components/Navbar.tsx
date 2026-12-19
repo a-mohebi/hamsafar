@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { siteContent } from '../content/site'
-import { CloseIcon, LogoMarkIcon, MenuIcon } from './Icons'
+import { ArrowLeftIcon, CloseIcon, LogoMarkIcon, MenuIcon } from './Icons'
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const [activeHref, setActiveHref] = useState('')
   const [progress, setProgress] = useState(0)
   const { brand, nav } = siteContent
@@ -31,6 +32,7 @@ export function Navbar() {
         frame = 0
         const max = document.documentElement.scrollHeight - window.innerHeight
         setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0)
+        setIsScrolled(window.scrollY > 16)
       })
     }
 
@@ -44,10 +46,22 @@ export function Navbar() {
     }
   }, [nav.links])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isOpen])
+
   return (
-    <header className="navbar">
+    <header className={`navbar${isScrolled ? ' is-scrolled' : ''}`}>
+      <span className="navbar__progress" aria-hidden="true">
+        <span style={{ transform: `scaleX(${progress})` }} />
+      </span>
       <div className="container navbar__inner">
-        <a className="brand" href="#top">
+        <a className="brand" href="#top" aria-label={`${brand.name}، بازگشت به ابتدای صفحه`}>
           {brand.logo ? (
             <img className="brand__logo" src={brand.logo.src} alt="" />
           ) : (
@@ -69,7 +83,7 @@ export function Navbar() {
           {isOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
 
-        <nav id="navbar-menu" className={`navbar__menu${isOpen ? ' is-open' : ''}`}>
+        <nav id="navbar-menu" className={`navbar__menu${isOpen ? ' is-open' : ''}`} aria-label="ناوبری اصلی">
           <ul className="navbar__links">
             {nav.links.map((link) => (
               <li key={link.href}>
@@ -89,12 +103,10 @@ export function Navbar() {
             onClick={() => setIsOpen(false)}
           >
             {nav.action.label}
+            <ArrowLeftIcon className="button__icon" />
           </a>
         </nav>
       </div>
-      <span className="navbar__progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress})` }} />
-      </span>
     </header>
   )
 }

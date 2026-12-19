@@ -1,4 +1,5 @@
 import { siteContent } from '../content/site'
+import { BellIcon } from './Icons'
 
 export function Closing() {
   const { closing } = siteContent
@@ -14,17 +15,33 @@ export function Closing() {
               {paragraph}
             </p>
           ))}
+          <div className="closing__actions">
+            <button
+              type="button"
+              className="button button--gold closing__action"
+              disabled
+              aria-describedby="closing-action-note"
+            >
+              <BellIcon className="button__icon" />
+              {closing.action.label}
+            </button>
+            <p id="closing-action-note" className="closing__action-note">
+              {closing.action.note}
+            </p>
+          </div>
         </div>
         {closing.image && (
-          <img
-            className="closing__media"
-            src={closing.image.src}
-            alt={closing.image.alt}
-            width={closing.image.width}
-            height={closing.image.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <figure className="closing__figure" data-reveal>
+            <img
+              className="closing__media"
+              src={closing.image.src}
+              alt={closing.image.alt}
+              width={closing.image.width}
+              height={closing.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         )}
       </div>
     </section>

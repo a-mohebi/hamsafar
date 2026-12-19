@@ -22,21 +22,24 @@ export type SiteContent = {
   }
   hero: {
     title: string
+    titleHighlight: string
     slogan: string
     paragraphs: string[]
     actions: Action[]
-    highlights: string[]
+    highlights: { icon: IconName; label: string }[]
     image: ImageAsset | null
   }
   about: {
     id: string
+    index: string
     title: string
     paragraphs: string[]
-    pillars: { title: string; description: string }[]
+    pillars: { icon: IconName; title: string; description: string }[]
     image: ImageAsset | null
   }
   features: {
     id: string
+    index: string
     title: string
     description: string
     items: {
@@ -49,6 +52,7 @@ export type SiteContent = {
   }
   howItWorks: {
     id: string
+    index: string
     title: string
     description: string
     steps: { icon: IconName; title: string; description: string }[]
@@ -56,12 +60,14 @@ export type SiteContent = {
   }
   audiences: {
     id: string
+    index: string
     title: string
     description: string
     items: { icon: IconName; title: string; description: string }[]
   }
   benefits: {
     id: string
+    index: string
     title: string
     description: string
     items: { title: string; description: string }[]
@@ -69,12 +75,14 @@ export type SiteContent = {
   }
   faq: {
     id: string
+    index: string
     title: string
     items: { question: string; answer: string }[]
   }
   closing: {
     title: string
     paragraphs: string[]
+    action: { label: string; note: string }
     image: ImageAsset | null
   }
   footer: {
@@ -102,6 +110,7 @@ export const siteContent: SiteContent = {
   },
   hero: {
     title: 'همه چیز برای یک سفر بهتر، در یک جا!',
+    titleHighlight: 'در یک جا!',
     slogan: 'همسفر، بهترین همسفر',
     paragraphs: [
       'همسفر یک پلتفرم گردشگری هوشمند است که به شما کمک می‌کند مقصدهای جدید را کشف کنید، خدمات موردنیاز سفر را پیدا کنید و برنامه سفر خود را ساده‌تر مدیریت کنید.',
@@ -111,7 +120,12 @@ export const siteContent: SiteContent = {
       { label: 'آشنایی با قابلیت‌ها', href: '#features', variant: 'primary' },
       { label: 'همسفر چیست؟', href: '#about', variant: 'secondary' },
     ],
-    highlights: ['کشف مقصد', 'برنامه‌ریزی سفر', 'دستیار هوشمند', 'پیدا کردن همسفر'],
+    highlights: [
+      { icon: 'mapPin', label: 'کشف مقصد' },
+      { icon: 'calendar', label: 'برنامه‌ریزی سفر' },
+      { icon: 'sparkles', label: 'دستیار هوشمند' },
+      { icon: 'users', label: 'پیدا کردن همسفر' },
+    ],
     image: {
       src: '/images/hero.webp',
       alt: 'کاراکتر کره‌زمین گردشگر همسفر با کلاه و کوله‌پشتی نارنجی، در کنار گوشی هوشمندی که نقشه ایران و مسیر سفر را نشان می‌دهد',
@@ -122,6 +136,7 @@ export const siteContent: SiteContent = {
   },
   about: {
     id: 'about',
+    index: '۰۱',
     title: 'همسفر چیست؟',
     paragraphs: [
       'همسفر با این ایده شکل گرفته است که بخش‌های مختلف تجربه سفر، به‌جای پراکندگی میان ابزارها و منابع متعدد، در یک مسیر ساده‌تر و منسجم‌تر در دسترس مسافر قرار بگیرند.',
@@ -129,14 +144,17 @@ export const siteContent: SiteContent = {
     ],
     pillars: [
       {
+        icon: 'compass',
         title: 'کشف و دسترسی',
         description: 'شناخت مقصدها و پیدا کردن خدمات و مکان‌های موردنیاز.',
       },
       {
+        icon: 'calendar',
         title: 'برنامه‌ریزی و مدیریت',
         description: 'کمک به تنظیم برنامه سفر و مدیریت بخش‌های مختلف آن.',
       },
       {
+        icon: 'users',
         title: 'ارتباط و تجربه مشترک',
         description: 'فراهم کردن بستری برای یافتن همسفر و آشنایی با تجربه‌های دیگران.',
       },
@@ -150,6 +168,7 @@ export const siteContent: SiteContent = {
   },
   features: {
     id: 'features',
+    index: '۰۲',
     title: 'هر آنچه برای تجربه بهتر سفر نیاز دارید',
     description:
       'همسفر مجموعه‌ای از سرویس‌های مکمل را در قالب چند حوزه اصلی کنار هم قرار می‌دهد.',
@@ -223,6 +242,7 @@ export const siteContent: SiteContent = {
   },
   howItWorks: {
     id: 'how-it-works',
+    index: '۰۳',
     title: 'سفر با همسفر، از کجا شروع می‌شود؟',
     description:
       'همسفر قرار است در مراحل مختلف سفر همراه شما باشد؛ از زمانی که به فکر انتخاب مقصد می‌افتید تا زمانی که تجربه سفر خود را ثبت می‌کنید.',
@@ -258,6 +278,7 @@ export const siteContent: SiteContent = {
   },
   audiences: {
     id: 'audiences',
+    index: '۰۴',
     title: 'همسفر برای چه کسانی است؟',
     description:
       'چه تنها سفر کنید، چه همراه خانواده و دوستان، یا بخواهید تجربه سفر گروهی و گردشگری را توسعه دهید، همسفر برای گروه‌های مختلفی از مخاطبان طراحی می‌شود.',
@@ -290,6 +311,7 @@ export const siteContent: SiteContent = {
   },
   benefits: {
     id: 'benefits',
+    index: '۰۵',
     title: 'چرا همسفر؟',
     description:
       'هدف همسفر این است که به‌جای پراکندگی تجربه سفر میان ابزارها و منابع مختلف، ارتباط میان اطلاعات، خدمات و برنامه‌ریزی سفر را ساده‌تر کند.',
@@ -319,6 +341,7 @@ export const siteContent: SiteContent = {
   },
   faq: {
     id: 'faq',
+    index: '۰۶',
     title: 'سؤالات متداول',
     items: [
       {
@@ -358,6 +381,10 @@ export const siteContent: SiteContent = {
     paragraphs: [
       'همسفر در مسیر ساخت تجربه‌ای ساده‌تر و هوشمندتر از سفر است. اگر دوست داری از شروع این مسیر باخبر باشی، همراه ما بمان.',
     ],
+    action: {
+      label: 'از عرضه همسفر باخبرم کن',
+      note: 'فرم اطلاع‌رسانی هنوز فعال نشده است.',
+    },
     image: {
       src: '/images/closing-banner.webp',
       alt: 'دو مسافر، کاراکتر کره‌زمین همسفر و جوانی با کوله‌پشتی، در حال تماشای شهر در غروب آفتاب با شعار «همسفر، بهترین همسفر»',
