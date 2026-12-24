@@ -7,3 +7,5 @@ artifacts
 
 .env
 dist-server
+.taste-skill
+uploads
