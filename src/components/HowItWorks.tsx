@@ -33,7 +33,7 @@ export function HowItWorks() {
             )
           })}
         </ol>
-        <p className="section__note">{howItWorks.note}</p>
+        {howItWorks.note && <p className="section__note">{howItWorks.note}</p>}
       </div>
     </section>
   )

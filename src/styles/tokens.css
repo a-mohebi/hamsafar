@@ -46,7 +46,7 @@
   --aurora-gold: rgba(245, 184, 46, 0.28);
   --aurora-violet: rgba(120, 140, 255, 0.16);
 
-  --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+  --font-sans: 'Vazirmatn Variable', 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
 
   --text-display: clamp(2.3rem, 5vw, 4.35rem);
   --text-h2: clamp(1.7rem, 3.2vw, 2.6rem);

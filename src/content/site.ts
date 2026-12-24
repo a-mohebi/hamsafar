@@ -5,7 +5,12 @@ export type ImageAsset = {
   alt: string
   width: number
   height: number
-  mobile?: { src: string; width: number; height: number }
+  /** نسخه‌های چند اندازه برای srcset؛ مرورگر کوچک‌ترین نسخه مناسب را دانلود می‌کند. */
+  srcSet?: string
+  /** همان srcset با فرمت AVIF (حدود ۴۰٪ سبک‌تر)؛ مرورگرهای قدیمی‌تر همان WebP را می‌گیرند. */
+  avifSrcSet?: string
+  sizes?: string
+  mobile?: { src: string; width: number; height: number; srcSet?: string; avifSrcSet?: string }
 }
 export type Link = { label: string; href: string }
 export type Action = Link & { variant: 'primary' | 'secondary' }
@@ -56,7 +61,7 @@ export type SiteContent = {
     title: string
     description: string
     steps: { icon: IconName; title: string; description: string }[]
-    note: string
+    note?: string
   }
   audiences: {
     id: string
@@ -71,7 +76,7 @@ export type SiteContent = {
     title: string
     description: string
     items: { title: string; description: string }[]
-    note: string
+    note?: string
   }
   faq: {
     id: string
@@ -82,11 +87,14 @@ export type SiteContent = {
   closing: {
     title: string
     paragraphs: string[]
-    action: { label: string; note: string }
+    /** وقتی آدرس فرم/کانال اطلاع‌رسانی آماده شد، href را پر کنید تا دکمه فعال شود. */
+    action: { label: string; note: string; href?: string }
     image: ImageAsset | null
   }
   footer: {
     links: Link[]
+    /** شبکه‌های اجتماعی و راه‌های تماس؛ خالی بماند تا آدرس واقعی آماده شود. */
+    social: Link[]
     copyright: string
   }
 }
@@ -95,7 +103,7 @@ export type SiteContent = {
 export const siteContent: SiteContent = {
   brand: {
     name: 'همسفر',
-    slogan: 'همسفر بهترین همسفر',
+    slogan: 'همسفر، بهترین همسفر',
     logo: null,
   },
   nav: {
@@ -114,7 +122,6 @@ export const siteContent: SiteContent = {
     slogan: 'همسفر، بهترین همسفر',
     paragraphs: [
       'همسفر یک پلتفرم گردشگری هوشمند است که به شما کمک می‌کند مقصدهای جدید را کشف کنید، خدمات موردنیاز سفر را پیدا کنید و برنامه سفر خود را ساده‌تر مدیریت کنید.',
-      'با همسفر، قرار است از کشف جاذبه‌ها و دسترسی به خدمات سفر تا برنامه‌ریزی، مدیریت هزینه‌ها و پیدا کردن همسفر، تجربه‌ای منسجم‌تر از سفر داشته باشید.',
     ],
     actions: [
       { label: 'آشنایی با قابلیت‌ها', href: '#features', variant: 'primary' },
@@ -131,7 +138,16 @@ export const siteContent: SiteContent = {
       alt: 'کاراکتر کره‌زمین گردشگر همسفر با کلاه و کوله‌پشتی نارنجی، در کنار گوشی هوشمندی که نقشه ایران و مسیر سفر را نشان می‌دهد',
       width: 1672,
       height: 941,
-      mobile: { src: '/images/hero-mobile.webp', width: 992, height: 941 },
+      srcSet: '/images/hero-1040.webp 1040w, /images/hero.webp 1672w',
+      avifSrcSet: '/images/hero-1040.avif 1040w, /images/hero.avif 1672w',
+      sizes: '(max-width: 960px) min(36rem, 100vw), 40rem',
+      mobile: {
+        src: '/images/hero-mobile.webp',
+        width: 992,
+        height: 941,
+        srcSet: '/images/hero-mobile-640.webp 640w, /images/hero-mobile.webp 992w',
+        avifSrcSet: '/images/hero-mobile-640.avif 640w, /images/hero-mobile.avif 992w',
+      },
     },
   },
   about: {
@@ -196,7 +212,7 @@ export const siteContent: SiteContent = {
           'جست‌وجوی اجاره خودرو',
           'جست‌وجوی رستوران و امکان دسترسی به صفحه رزرو آن',
         ],
-        note: 'در طرح فعلی، برای خدماتی مانند بلیت و اقامتگاه، کاربر از همسفر به صفحه تأمین‌کننده هدایت می‌شود.',
+        note: 'برای خرید بلیت و رزرو اقامتگاه، همسفر شما را مستقیم به صفحه ارائه‌دهنده خدمت می‌برد.',
       },
       {
         icon: 'calendar',
@@ -245,7 +261,7 @@ export const siteContent: SiteContent = {
     index: '۰۳',
     title: 'سفر با همسفر، از کجا شروع می‌شود؟',
     description:
-      'همسفر قرار است در مراحل مختلف سفر همراه شما باشد؛ از زمانی که به فکر انتخاب مقصد می‌افتید تا زمانی که تجربه سفر خود را ثبت می‌کنید.',
+      'همسفر در همه مراحل سفر همراه شماست؛ از زمانی که به فکر انتخاب مقصد می‌افتید تا زمانی که تجربه سفر خود را ثبت می‌کنید.',
     steps: [
       {
         icon: 'mapPin',
@@ -274,7 +290,6 @@ export const siteContent: SiteContent = {
         description: 'خاطرات و نظراتت را برای دیگران ثبت کن.',
       },
     ],
-    note: 'این مراحل نمایش مفهومی تجربه موردنظر محصول است.',
   },
   audiences: {
     id: 'audiences',
@@ -337,7 +352,6 @@ export const siteContent: SiteContent = {
         description: 'فراهم کردن مسیر معرفی خدمات گردشگری به کاربران.',
       },
     ],
-    note: 'این موارد ارزش پیشنهادی و مزیت‌های هدف‌گذاری‌شده همسفر هستند.',
   },
   faq: {
     id: 'faq',
@@ -357,17 +371,17 @@ export const siteContent: SiteContent = {
       {
         question: 'آیا خرید بلیت و رزرو اقامتگاه مستقیماً در همسفر انجام می‌شود؟',
         answer:
-          'در طرح فعلی، همسفر کاربر را برای تکمیل خرید یا رزرو به صفحه ارائه‌دهنده خدمت هدایت می‌کند.',
+          'نه. همسفر بهترین گزینه‌ها را پیدا می‌کند و برای تکمیل خرید یا رزرو، شما را به صفحه ارائه‌دهنده خدمت می‌برد.',
       },
       {
-        question: 'آیا می‌توانم از طریق همسفر همسفر پیدا کنم؟',
+        question: 'آیا در همسفر می‌توانم همراه سفر پیدا کنم؟',
         answer:
-          'یکی از قابلیت‌های پیش‌بینی‌شده همسفر، انتشار درخواست همراهی و پیدا کردن افراد علاقه‌مند به سفرهای مشترک است.',
+          'بله. می‌توانید درخواست همراهی منتشر کنید یا درخواست‌های دیگران را ببینید و با افراد علاقه‌مند به همان مقصد همسفر شوید.',
       },
       {
         question: 'آیا کاربران می‌توانند تور برگزار کنند؟',
         answer:
-          'در طرح همسفر، برگزارکنندگان واجد شرایط می‌توانند با تهیه اشتراک ویژه، تور خود را منتشر کنند و امکان ثبت‌نام و پرداخت آنلاین برای آن فراهم شود.',
+          'بله. برگزارکنندگان واجد شرایط با تهیه اشتراک ویژه می‌توانند تور خود را منتشر کنند و ثبت‌نام و پرداخت آنلاین را در همسفر دریافت کنند.',
       },
       {
         question: 'آیا همسفر در حال حاضر قابل استفاده است؟',
@@ -400,6 +414,7 @@ export const siteContent: SiteContent = {
       { label: 'برای چه کسانی؟', href: '#audiences' },
       { label: 'سؤالات متداول', href: '#faq' },
     ],
-    copyright: 'تمام حقوق این وب‌سایت متعلق به همسفر است.',
+    social: [],
+    copyright: '© ۱۴۰۵ همسفر. تمام حقوق محفوظ است.',
   },
 }

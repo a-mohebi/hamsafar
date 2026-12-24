@@ -1,0 +1,10 @@
+/* وزیرمتن متغیر (یک فایل برای همه وزن‌ها). فقط زیرمجموعه فارسی/عربی بارگذاری می‌شود؛
+   چند نویسه لاتین احتمالی با فونت سیستم نمایش داده می‌شوند و فایل لاتین ۳۴ کیلوبایتی دانلود نمی‌شود. */
+@font-face {
+  font-family: 'Vazirmatn Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}

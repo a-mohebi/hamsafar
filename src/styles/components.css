@@ -1396,6 +1396,24 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-small, 0.9rem);
+}
+
+.footer__social a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer__social a:hover,
+.footer__social a:focus-visible {
+  color: var(--color-white);
+}
+
 .footer__copyright {
   font-size: var(--text-micro);
   text-align: center;
@@ -1604,5 +1622,50 @@
   .footer__top {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ═══ هیروی موبایل: تصویر بلافاصله بعد از تیتر، تا در نمای اول دیده شود ═══ */
+@media (max-width: 960px) {
+  .hero__inner--with-media {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .hero__inner--with-media .hero__content {
+    display: contents;
+  }
+
+  .hero__inner--with-media .hero__slogan {
+    order: 1;
+    align-self: flex-start;
+  }
+
+  .hero__inner--with-media .hero__title {
+    order: 2;
+  }
+
+  .hero__inner--with-media .hero__media {
+    order: 3;
+    width: 100%;
+    margin-block: var(--space-6) var(--space-2);
+  }
+
+  .hero__inner--with-media .hero__lead {
+    order: 4;
+  }
+
+  .hero__inner--with-media .hero__text {
+    order: 5;
+  }
+
+  .hero__inner--with-media .hero__actions {
+    order: 6;
+  }
+
+  .hero__inner--with-media .hero__meta {
+    order: 7;
   }
 }

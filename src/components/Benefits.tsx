@@ -26,7 +26,7 @@ export function Benefits() {
             </li>
           ))}
         </ul>
-        <p className="section__note">{benefits.note}</p>
+        {benefits.note && <p className="section__note">{benefits.note}</p>}
       </div>
     </section>
   )

@@ -62,16 +62,33 @@ export function Hero() {
         {hero.image && (
           <div className="hero__media">
             <picture>
-              {hero.image.mobile && (
+              {hero.image.mobile?.avifSrcSet && (
                 <source
+                  type="image/avif"
                   media="(max-width: 640px)"
-                  srcSet={hero.image.mobile.src}
+                  srcSet={hero.image.mobile.avifSrcSet}
+                  sizes="100vw"
                   width={hero.image.mobile.width}
                   height={hero.image.mobile.height}
                 />
               )}
+              {hero.image.mobile && (
+                <source
+                  type="image/webp"
+                  media="(max-width: 640px)"
+                  srcSet={hero.image.mobile.srcSet ?? hero.image.mobile.src}
+                  sizes="100vw"
+                  width={hero.image.mobile.width}
+                  height={hero.image.mobile.height}
+                />
+              )}
+              {hero.image.avifSrcSet && (
+                <source type="image/avif" srcSet={hero.image.avifSrcSet} sizes={hero.image.sizes} />
+              )}
               <img
                 src={hero.image.src}
+                srcSet={hero.image.srcSet}
+                sizes={hero.image.sizes}
                 alt={hero.image.alt}
                 width={hero.image.width}
                 height={hero.image.height}
