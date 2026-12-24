@@ -1,7 +1,8 @@
 :root {
   interpolate-size: allow-keywords;
+  color-scheme: light;
 
-  /* پالت برند: سرمه‌ای، آبی، آبی روشن، طلایی از سند + کرم/شنی گرم برای سطح‌های مکمل */
+  /* ── پالت برند: سرمه‌ای، آبی، آبی روشن و طلایی ───────── */
   --color-ink: #0a2138;
   --color-ink-deep: #071829;
   --color-navy: #173b67;
@@ -11,19 +12,39 @@
   --color-azure-bright: #63c2f2;
   --color-sky: #ddf1ff;
   --color-ice: #f2f8fd;
-  --color-paper: #fbf8f2;
-  --color-cream: #f7f1e6;
-  --color-sand: #ece1cf;
   --color-gold: #f5b82e;
   --color-gold-deep: #8c5a00;
   --color-gold-soft: #fff4d6;
   --color-white: #ffffff;
+
+  /* ── رنگ‌های معنایی متن ───────────────────────────────── */
   --color-text: #526174;
   --color-text-strong: #213a55;
+  --color-heading: var(--color-ink);
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-on-dark-soft: rgba(255, 255, 255, 0.68);
+  --color-on-gold: #2a1d00;
 
   --color-border: rgba(16, 42, 69, 0.09);
   --color-border-strong: rgba(16, 42, 69, 0.16);
-  --color-border-invert: rgba(255, 255, 255, 0.12);
+  --color-border-invert: rgba(255, 255, 255, 0.14);
+
+  --color-focus: var(--color-azure);
+  --color-focus-invert: #ffd166;
+
+  /* ── شیشه و سطوح ──────────────────────────────────────── */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.92);
+
+  /* ── گرادیان‌ها و هاله‌های شفق (Aurora) ─────────────────── */
+  --gradient-primary: linear-gradient(135deg, var(--color-navy-deep) 0%, var(--color-azure-deep) 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #0b2442 0%, #0c5c8f 100%);
+  --gradient-mark: linear-gradient(140deg, var(--color-navy-deep), var(--color-azure));
+  --gradient-accent: linear-gradient(90deg, var(--color-gold), var(--color-azure-bright));
+  --aurora-azure: rgba(99, 194, 242, 0.42);
+  --aurora-gold: rgba(245, 184, 46, 0.28);
+  --aurora-violet: rgba(120, 140, 255, 0.16);
 
   --font-sans: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
 
@@ -31,8 +52,8 @@
   --text-h2: clamp(1.7rem, 3.2vw, 2.6rem);
   --text-h3: 1.125rem;
   --text-body: 1rem;
-  --text-small: 0.9375rem;
-  --text-micro: 0.8125rem;
+  --text-small: 1rem;
+  --text-micro: 0.875rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -47,23 +68,38 @@
   --radius-control: 1rem;
   --radius-card: 1.5rem;
   --radius-xl: 1.9rem;
+  --radius-panel: 2.25rem;
   --radius-pill: 999px;
 
   --shadow-card: 0 1px 2px rgba(10, 33, 56, 0.04), 0 18px 40px -28px rgba(10, 33, 56, 0.28);
   --shadow-lift: 0 2px 8px rgba(10, 33, 56, 0.05), 0 30px 60px -30px rgba(10, 33, 56, 0.4);
   --shadow-pill: 0 14px 34px -22px rgba(10, 33, 56, 0.55);
   --shadow-dark: 0 40px 80px -36px rgba(3, 12, 24, 0.65);
+  --shadow-glow: 0 18px 34px -18px rgba(22, 139, 210, 0.6);
 
   --container-width: 76rem;
   --gutter: clamp(1.15rem, 4vw, 2rem);
-  --section-space: clamp(4.25rem, 8vw, 7rem);
+  --section-space: clamp(4.5rem, 9vw, 7.5rem);
   --navbar-height: 4.75rem;
 
+  /* ── حرکت ─────────────────────────────────────────────── */
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-reveal: 620ms;
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── لایه‌بندی ─────────────────────────────────────────── */
+  --z-backdrop: 0;
+  --z-content: 1;
+  --z-sticky: 60;
+  --z-skip: 100;
 }
 
 @media (max-width: 640px) {
   :root {
     --navbar-height: 4.25rem;
+    --radius-panel: 1.75rem;
   }
 }

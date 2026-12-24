@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { siteContent } from '../content/site'
 import { ArrowLeftIcon, CloseIcon, LogoMarkIcon, MenuIcon } from './Icons'
 
@@ -7,6 +7,8 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeHref, setActiveHref] = useState('')
   const [progress, setProgress] = useState(0)
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const { brand, nav } = siteContent
 
   useEffect(() => {
@@ -46,17 +48,41 @@ export function Navbar() {
     }
   }, [nav.links])
 
+  // منوی موبایل: قفل اسکرول پس‌زمینه، بستن با Escape (بازگشت فوکوس به دکمه)، کلیک بیرون و بزرگ شدن صفحه
   useEffect(() => {
     if (!isOpen) return
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false)
+      if (event.key !== 'Escape') return
+      setIsOpen(false)
+      toggleRef.current?.focus()
     }
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false)
+    }
+
+    const desktop = window.matchMedia('(min-width: 1061px)')
+    const onBreakpoint = (event: MediaQueryListEvent) => {
+      if (event.matches) setIsOpen(false)
+    }
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    desktop.addEventListener('change', onBreakpoint)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+      desktop.removeEventListener('change', onBreakpoint)
+    }
   }, [isOpen])
 
   return (
-    <header className={`navbar${isScrolled ? ' is-scrolled' : ''}`}>
+    <header ref={headerRef} className={`navbar${isScrolled ? ' is-scrolled' : ''}`}>
       <span className="navbar__progress" aria-hidden="true">
         <span style={{ transform: `scaleX(${progress})` }} />
       </span>
@@ -73,6 +99,7 @@ export function Navbar() {
         </a>
 
         <button
+          ref={toggleRef}
           className="navbar__toggle"
           type="button"
           aria-expanded={isOpen}

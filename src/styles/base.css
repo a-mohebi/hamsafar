@@ -5,25 +5,28 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* با اسکرول نرم جاوااسکریپتی، پرش با Tab بی‌درنگ می‌ماند و فوکوس زیر هدر چسبان پنهان نمی‌شود */
+  scroll-padding-top: calc(var(--navbar-height) + 1rem);
 }
 
 body {
   margin: 0;
+  min-height: 100dvh;
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.9;
+  line-height: 1.85;
   color: var(--color-text);
-  background-color: var(--color-paper);
+  background-color: var(--color-white);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
 ::selection {
   background-color: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--color-on-gold);
 }
 
 h1,
@@ -35,6 +38,18 @@ ol,
 figure {
   margin: 0;
   padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
 }
 
 ul,
@@ -53,26 +68,36 @@ a {
   text-decoration: none;
 }
 
+button,
+summary,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 svg {
   flex-shrink: 0;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-azure);
+  outline: 3px solid var(--color-focus, var(--color-azure));
   outline-offset: 3px;
   border-radius: 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+/* هدف‌های فوکوس برنامه‌ای (پرش به بخش‌ها) نباید دور کل بخش حلقه بکشند */
+[tabindex='-1']:focus {
+  outline: none;
+}
 
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -80,11 +105,15 @@ svg {
   position: absolute;
   top: -100%;
   inset-inline-start: var(--gutter);
-  z-index: 100;
-  padding: var(--space-3) var(--space-5);
+  z-index: var(--z-skip);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-pill);
   background-color: var(--color-navy);
   color: var(--color-white);
+  font-weight: 600;
 }
 
 .skip-link:focus {
@@ -98,36 +127,40 @@ svg {
   padding-inline: var(--gutter);
 }
 
-/* ── بخش‌ها ───────────────────────────────────────────── */
+/* ── بخش‌ها و پس‌زمینه‌های شفق ─────────────────────────── */
 
 .section {
   position: relative;
   padding-block: var(--section-space);
-  scroll-margin-top: calc(var(--navbar-height) + 1rem);
 }
 
+/* حباب‌های رنگی محو در گوشه‌ها؛ همان زبان بصری هیرو در بقیه صفحه */
 .section--paper {
   border-block: 1px solid var(--color-border);
   background:
-    radial-gradient(55% 60% at 100% 0%, rgba(22, 139, 210, 0.06), transparent 62%),
-    linear-gradient(180deg, var(--color-paper), #fdfbf7);
+    radial-gradient(46% 58% at 100% 0%, rgba(99, 194, 242, 0.24), transparent 65%),
+    radial-gradient(40% 52% at 0% 100%, rgba(245, 184, 46, 0.14), transparent 65%),
+    radial-gradient(34% 44% at 62% 55%, rgba(120, 140, 255, 0.08), transparent 72%),
+    linear-gradient(180deg, #f6fbfe 0%, #edf6fe 100%);
 }
 
 .section--ice {
   border-block: 1px solid var(--color-border);
   background:
-    radial-gradient(60% 70% at 100% 0%, rgba(22, 139, 210, 0.09), transparent 62%),
-    radial-gradient(50% 60% at 0% 100%, rgba(245, 184, 46, 0.09), transparent 62%),
-    linear-gradient(180deg, #f6fbfe, var(--color-ice));
+    radial-gradient(50% 60% at 0% 0%, rgba(22, 139, 210, 0.16), transparent 65%),
+    radial-gradient(44% 56% at 100% 100%, rgba(245, 184, 46, 0.16), transparent 65%),
+    linear-gradient(180deg, #f4f9fe 0%, #e9f4fd 100%);
 }
 
 .section--ink {
+  --color-focus: var(--color-focus-invert);
   border-block: 1px solid rgba(255, 255, 255, 0.06);
   background:
-    radial-gradient(80% 90% at 88% 0%, rgba(22, 139, 210, 0.24), transparent 60%),
-    radial-gradient(60% 70% at 0% 100%, rgba(245, 184, 46, 0.11), transparent 62%),
+    radial-gradient(70% 90% at 86% -5%, rgba(22, 139, 210, 0.4), transparent 60%),
+    radial-gradient(55% 70% at 6% 105%, rgba(245, 184, 46, 0.15), transparent 62%),
+    radial-gradient(40% 50% at 30% 25%, rgba(99, 194, 242, 0.12), transparent 70%),
     var(--color-ink);
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--color-on-dark-muted);
 }
 
 .section__header {
@@ -140,26 +173,37 @@ svg {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   min-width: 2.9rem;
-  height: 1.9rem;
-  padding-inline: 0.7rem;
-  border: 1px dashed rgba(140, 90, 0, 0.45);
+  min-height: 1.9rem;
+  padding-inline: 0.8rem;
+  border: 1px solid rgba(22, 139, 210, 0.24);
   border-radius: var(--radius-pill);
-  background-color: rgba(245, 184, 46, 0.12);
-  font-size: 0.78rem;
+  background-color: var(--glass-bg);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 18px -14px rgba(10, 33, 56, 0.45);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--color-gold-deep);
+  line-height: 1.4;
+  color: var(--color-azure-deep);
+}
+
+.section__index::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.22);
 }
 
 .section__title {
   margin-top: var(--space-4);
   font-size: var(--text-h2);
   font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
-  text-wrap: balance;
+  line-height: 1.38;
+  color: var(--color-heading);
 }
 
 .section__description {
@@ -172,26 +216,28 @@ svg {
   max-width: 46rem;
   margin: var(--space-6) auto 0;
   font-size: var(--text-micro);
-  color: rgba(82, 97, 116, 0.9);
+  line-height: 1.9;
+  color: var(--color-text);
   text-align: center;
 }
 
 .section--ink .section__index {
-  border-color: rgba(245, 184, 46, 0.5);
-  background-color: rgba(245, 184, 46, 0.1);
-  color: var(--color-gold);
-}
-
-.section--ink .section__title {
+  border-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
   color: var(--color-white);
 }
 
+.section--ink .section__title {
+  color: var(--color-on-dark);
+}
+
 .section--ink .section__description {
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--color-on-dark-muted);
 }
 
 .section--ink .section__note {
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--color-on-dark-soft);
 }
 
 /* ── دکمه‌ها ─────────────────────────────────────────── */
@@ -211,17 +257,17 @@ svg {
   line-height: 1.4;
   cursor: pointer;
   transition:
-    transform 200ms var(--ease-out),
-    background-color 200ms ease,
-    border-color 200ms ease,
-    box-shadow 200ms ease,
-    color 200ms ease;
+    transform var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    color var(--duration-base) ease;
 }
 
 .button__icon {
   width: 1.1rem;
   height: 1.1rem;
-  transition: transform 220ms var(--ease-out);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 .button:hover .button__icon {
@@ -233,24 +279,26 @@ svg {
 }
 
 .button--primary {
-  background: linear-gradient(135deg, var(--color-navy-deep) 0%, var(--color-azure) 100%);
+  background: var(--gradient-primary);
   color: var(--color-white);
   box-shadow:
-    0 16px 30px -16px rgba(22, 139, 210, 0.7),
+    0 16px 30px -16px rgba(15, 109, 168, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .button--primary:hover {
   transform: translateY(-2px);
+  background: var(--gradient-primary-hover);
   box-shadow:
-    0 22px 38px -16px rgba(22, 139, 210, 0.85),
+    0 22px 38px -16px rgba(15, 109, 168, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .button--secondary {
   border-color: var(--color-border-strong);
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.82);
   color: var(--color-navy);
+  box-shadow: 0 10px 24px -22px rgba(10, 33, 56, 0.5);
 }
 
 .button--secondary:hover {
@@ -262,20 +310,22 @@ svg {
 }
 
 .button--gold {
-  background: var(--color-gold);
-  color: #2a1d00;
+  background: linear-gradient(180deg, #ffc74d 0%, var(--color-gold) 100%);
+  color: var(--color-on-gold);
   box-shadow:
     0 16px 32px -16px rgba(245, 184, 46, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .button--gold:hover {
-  background: #ffc544;
+  background: linear-gradient(180deg, #ffd066 0%, #ffc03e 100%);
 }
 
 .button:disabled {
   cursor: not-allowed;
-  opacity: 0.88;
+  opacity: 0.9;
+  box-shadow: none;
+  filter: saturate(0.85);
 }
 
 .button:disabled:hover,
@@ -294,18 +344,18 @@ svg {
   padding: clamp(1.4rem, 2.4vw, 2rem);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background-color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.9);
   box-shadow: var(--shadow-card);
   transition:
-    transform 240ms var(--ease-out),
-    box-shadow 240ms ease,
-    border-color 240ms ease,
-    background-color 240ms ease;
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) ease,
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(22, 139, 210, 0.28);
+  transform: translateY(-4px);
+  border-color: rgba(22, 139, 210, 0.3);
   box-shadow: var(--shadow-lift);
 }
 
@@ -314,8 +364,7 @@ svg {
   font-size: var(--text-h3);
   font-weight: 700;
   line-height: 1.6;
-  letter-spacing: -0.005em;
-  color: var(--color-ink);
+  color: var(--color-heading);
 }
 
 .card__description {
@@ -331,11 +380,13 @@ svg {
   border-radius: 1rem;
   background: linear-gradient(150deg, #e9f5ff, var(--color-sky));
   color: var(--color-navy);
-  box-shadow: inset 0 0 0 1px rgba(22, 139, 210, 0.14);
+  box-shadow:
+    inset 0 0 0 1px rgba(22, 139, 210, 0.16),
+    0 12px 22px -16px rgba(22, 139, 210, 0.55);
   transition:
-    background 220ms ease,
-    color 220ms ease,
-    transform 300ms var(--ease-out);
+    background var(--duration-base) ease,
+    color var(--duration-base) ease,
+    transform var(--duration-slow) var(--ease-out);
 }
 
 .icon-badge svg {
@@ -353,13 +404,13 @@ svg {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-/* ورود نرم عناصر هنگام اسکرول */
+/* ورود نرم عناصر هنگام اسکرول؛ در حالت کاهش حرکت، نسخه نهایی خوانا نمایش داده می‌شود */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 620ms var(--ease-out),
-    transform 620ms var(--ease-out);
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
 }
 
 [data-reveal].is-visible {

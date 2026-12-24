@@ -1,5 +1,5 @@
 import { siteContent } from '../content/site'
-import { ArrowLeftIcon, CompassIcon, MapPinIcon, icons } from './Icons'
+import { ArrowLeftIcon, icons } from './Icons'
 
 export function Hero() {
   const { hero } = siteContent
@@ -12,7 +12,7 @@ export function Hero() {
       <div className="hero__backdrop" aria-hidden="true">
         <span className="hero__glow hero__glow--azure" />
         <span className="hero__glow hero__glow--gold" />
-        <span className="hero__dots" />
+        <span className="hero__glow hero__glow--haze" />
       </div>
       <div className={`container hero__inner${hero.image ? ' hero__inner--with-media' : ''}`}>
         <div className="hero__content">
@@ -61,9 +61,6 @@ export function Hero() {
         </div>
         {hero.image && (
           <div className="hero__media">
-            <span className="hero__stamp hero__stamp--compass" aria-hidden="true">
-              <CompassIcon />
-            </span>
             <picture>
               {hero.image.mobile && (
                 <source
@@ -82,9 +79,6 @@ export function Hero() {
                 decoding="async"
               />
             </picture>
-            <span className="hero__stamp hero__stamp--pin" aria-hidden="true">
-              <MapPinIcon />
-            </span>
           </div>
         )}
       </div>
