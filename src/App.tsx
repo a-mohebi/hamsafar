@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { About } from './components/About'
 import { Audiences } from './components/Audiences'
-import { Benefits } from './components/Benefits'
 import { Closing } from './components/Closing'
 import { Faq } from './components/Faq'
 import { Features } from './components/Features'
@@ -58,7 +57,6 @@ export function App() {
         <Features />
         <HowItWorks />
         <Audiences />
-        <Benefits />
         <Faq />
         <Closing />
       </main>

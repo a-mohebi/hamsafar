@@ -8,7 +8,9 @@ export function Faq() {
     <section id={faq.id} className="section faq-section">
       <div className="container faq__layout">
         <header className="section__header faq__header" data-reveal>
-          <span className="section__index" aria-hidden="true">{faq.index}</span>
+          <span className="section__index" aria-hidden="true">
+            {faq.index}
+          </span>
           <h2 className="section__title">{faq.title}</h2>
         </header>
         <div className="faq">

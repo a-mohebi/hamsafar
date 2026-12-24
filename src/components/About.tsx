@@ -1,15 +1,17 @@
 import { siteContent } from '../content/site'
 import { toPersianDigits } from '../utils/digits'
-import { CompassIcon, icons } from './Icons'
+import { CheckIcon, CompassIcon, RouteIcon, icons } from './Icons'
 
 export function About() {
-  const { about } = siteContent
+  const { about, benefits } = siteContent
 
   return (
     <section id={about.id} className="section about">
       <div className="container">
         <header className="section__header" data-reveal>
-          <span className="section__index" aria-hidden="true">{about.index}</span>
+          <span className="section__index" aria-hidden="true">
+            {about.index}
+          </span>
           <h2 className="section__title">{about.title}</h2>
         </header>
         <div className={`about__intro${about.image ? ' about__intro--with-media' : ''}`}>
@@ -55,6 +57,26 @@ export function About() {
             )
           })}
         </ol>
+        <div id={benefits.id} className="benefits-panel" data-reveal>
+          <RouteIcon className="benefits-panel__route" />
+          <header className="benefits-panel__header">
+            <h3 className="benefits-panel__title">{benefits.title}</h3>
+            <p className="benefits-panel__description">{benefits.description}</p>
+          </header>
+          <ul className="benefits">
+            {benefits.items.map((item) => (
+              <li key={item.title} className="benefit">
+                <span className="benefit__icon" aria-hidden="true">
+                  <CheckIcon />
+                </span>
+                <div>
+                  <h4 className="benefit__title">{item.title}</h4>
+                  <p>{item.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

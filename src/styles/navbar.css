@@ -1,0 +1,247 @@
+/* ═══ نوار ناوبری شیشه‌ای ═══════════════════════════════ */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  padding-block: 0.7rem 0.35rem;
+}
+
+.navbar__progress {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.navbar__progress span {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: right center;
+  background: var(--gradient-accent);
+  transition: transform 90ms linear;
+}
+
+.navbar__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4rem;
+  padding-block: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-pill);
+  background-color: var(--glass-bg);
+  backdrop-filter: saturate(170%) blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 10px 30px -24px rgba(10, 33, 56, 0.5);
+  transition:
+    background-color var(--duration-base) ease,
+    box-shadow var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+
+.navbar.is-scrolled .navbar__inner {
+  border-color: rgba(16, 42, 69, 0.1);
+  background-color: var(--glass-bg-strong);
+  box-shadow: var(--shadow-pill);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  padding-inline: 0.15rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.8rem;
+  background: var(--gradient-mark);
+  color: var(--color-white);
+  box-shadow: 0 10px 20px -12px rgba(22, 139, 210, 0.9);
+}
+
+.brand__mark svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.brand__logo {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
+}
+
+.brand__name {
+  line-height: 1.2;
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.navbar__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: #2b4356;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.navbar__links a:hover {
+  background-color: rgba(22, 139, 210, 0.08);
+  color: var(--color-azure-deep);
+}
+
+.navbar__links a[aria-current] {
+  background: linear-gradient(135deg, rgba(221, 241, 255, 0.95), rgba(255, 255, 255, 0.9));
+  box-shadow: inset 0 0 0 1px rgba(22, 139, 210, 0.18);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.navbar__links a[aria-current]::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(245, 184, 46, 0.22);
+}
+
+.navbar__action {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font-size: var(--text-small);
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.navbar__toggle svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 1060px) {
+  .navbar__toggle {
+    display: inline-flex;
+  }
+
+  .navbar__menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-xl);
+    /* پس‌زمینه تقریباً مات است؛ blur پشت منو حذف شد چون هزینه رندر داشت و تفاوتی دیده نمی‌شد. */
+    background-color: rgba(255, 255, 255, 0.985);
+    box-shadow: var(--shadow-lift);
+    max-height: calc(100dvh - var(--navbar-height) - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .navbar__menu.is-open {
+    display: flex;
+    animation: menu-in 200ms var(--ease-out);
+  }
+
+  .navbar__links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .navbar__links a {
+    min-height: 3rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.9rem;
+    font-size: var(--text-body);
+  }
+
+  .navbar__action {
+    width: 100%;
+    min-height: 3rem;
+  }
+}
+
+@media (max-width: 720px) {
+  /* موبایل: به‌جای backdrop-filter (هزینه‌بر روی GPU ضعیف) پس‌زمینه کمی مات‌تر */
+  .navbar__inner {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: none;
+  }
+
+  .navbar.is-scrolled .navbar__inner {
+    background-color: rgba(255, 255, 255, 0.97);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding-block: 0.55rem 0.3rem;
+  }
+
+  .navbar__inner {
+    min-height: 3.6rem;
+  }
+}

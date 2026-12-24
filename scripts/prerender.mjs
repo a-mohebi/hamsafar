@@ -28,9 +28,11 @@ const absolute = (url) => (siteUrl ? `${siteUrl}${url}` : url)
 
 // ── داده ساختاریافته از یک منبع (site.ts) تا سؤالات متداول دو جا تکرار نشوند ──
 const sameAs = siteContent.footer.social.map((link) => link.href).filter((href) => /^https?:\/\//.test(href))
+// بدون SITE_URL شناسه‌ها نسبی می‌شوند و معتبر نیستند؛ در آن حالت @id حذف می‌شود.
+const orgId = siteUrl ? `${siteUrl}/#organization` : undefined
 const organization = {
   '@type': 'Organization',
-  '@id': `${siteUrl}/#organization`,
+  ...(orgId && { '@id': orgId }),
   name: siteContent.brand.name,
   slogan: siteContent.brand.slogan,
   description: siteContent.about.paragraphs[0],
@@ -40,16 +42,16 @@ const organization = {
 }
 const website = {
   '@type': 'WebSite',
-  '@id': `${siteUrl}/#website`,
+  ...(siteUrl && { '@id': `${siteUrl}/#website` }),
   name: siteContent.brand.name,
   inLanguage: 'fa-IR',
   description: siteContent.hero.paragraphs[0],
-  publisher: { '@id': `${siteUrl}/#organization` },
+  publisher: orgId ? { '@id': orgId } : { '@type': 'Organization', name: siteContent.brand.name },
   ...(siteUrl && { url: `${siteUrl}/` }),
 }
 const faqPage = {
   '@type': 'FAQPage',
-  '@id': `${siteUrl}/#faq`,
+  ...(siteUrl && { '@id': `${siteUrl}/#faq` }),
   inLanguage: 'fa-IR',
   name: `${siteContent.faq.title} ${siteContent.brand.name}`,
   mainEntity: siteContent.faq.items.map((item) => ({
@@ -58,10 +60,10 @@ const faqPage = {
     acceptedAnswer: { '@type': 'Answer', text: item.answer },
   })),
 }
-const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, faqPage] }).replace(
-  /</g,
-  '\\u003c',
-)
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [organization, website, faqPage],
+}).replace(/</g, '\\u003c')
 
 // ── پیش‌بارگذاری فونت عربی/فارسی (تنها فونتی که در نمای اول لازم است) ──
 const assets = await readdir(path.join(dist, 'assets'))
@@ -89,7 +91,9 @@ if (html.includes('<!--app-html-->') || html.includes('%SITE_URL%')) {
 await writeFile(templatePath, html)
 
 // ── robots.txt و sitemap.xml ──
-const robots = ['User-agent: *', 'Allow: /', siteUrl && `\nSitemap: ${siteUrl}/sitemap.xml`].filter(Boolean).join('\n')
+const robots = ['User-agent: *', 'Allow: /', siteUrl && `\nSitemap: ${siteUrl}/sitemap.xml`]
+  .filter(Boolean)
+  .join('\n')
 await writeFile(path.join(dist, 'robots.txt'), `${robots}\n`)
 
 if (siteUrl) {

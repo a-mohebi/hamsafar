@@ -72,11 +72,9 @@ export type SiteContent = {
   }
   benefits: {
     id: string
-    index: string
     title: string
     description: string
     items: { title: string; description: string }[]
-    note?: string
   }
   faq: {
     id: string
@@ -146,7 +144,8 @@ export const siteContent: SiteContent = {
         width: 992,
         height: 941,
         srcSet: '/images/hero-mobile-640.webp 640w, /images/hero-mobile.webp 992w',
-        avifSrcSet: '/images/hero-mobile-640.avif 640w, /images/hero-mobile.avif 992w',
+        avifSrcSet:
+          '/images/hero-mobile-640.avif 640w, /images/hero-mobile-780.avif 780w, /images/hero-mobile.avif 992w',
       },
     },
   },
@@ -186,14 +185,12 @@ export const siteContent: SiteContent = {
     id: 'features',
     index: '۰۲',
     title: 'هر آنچه برای تجربه بهتر سفر نیاز دارید',
-    description:
-      'همسفر مجموعه‌ای از سرویس‌های مکمل را در قالب چند حوزه اصلی کنار هم قرار می‌دهد.',
+    description: 'همسفر مجموعه‌ای از سرویس‌های مکمل را در قالب چند حوزه اصلی کنار هم قرار می‌دهد.',
     items: [
       {
         icon: 'mapPin',
         title: 'کشف مقصد و اطلاعات گردشگری',
-        description:
-          'مقصدهای گردشگری را بهتر بشناسید و مکان‌ها و امکانات موردنیازتان را در مقصد پیدا کنید.',
+        description: 'مقصدهای گردشگری را بهتر بشناسید و مکان‌ها و امکانات موردنیازتان را در مقصد پیدا کنید.',
         points: [
           'معرفی جاذبه‌های گردشگری و تاریخی',
           'معرفی تفریحات و فعالیت‌های مقصد',
@@ -204,8 +201,7 @@ export const siteContent: SiteContent = {
       {
         icon: 'ticket',
         title: 'جست‌وجو و دسترسی به خدمات سفر',
-        description:
-          'برای پیدا کردن خدمات موردنیاز سفر، مسیر دسترسی ساده‌تری داشته باشید.',
+        description: 'برای پیدا کردن خدمات موردنیاز سفر، مسیر دسترسی ساده‌تری داشته باشید.',
         points: [
           'جست‌وجوی اقامتگاه',
           'جست‌وجوی بلیت هواپیما، قطار و اتوبوس',
@@ -281,8 +277,7 @@ export const siteContent: SiteContent = {
       {
         icon: 'sparkles',
         title: 'از تجربه سفر لذت ببر',
-        description:
-          'از دستیار هوشمند، امکانات ارتباطی و ابزارهای مدیریت سفر استفاده کن.',
+        description: 'از دستیار هوشمند، امکانات ارتباطی و ابزارهای مدیریت سفر استفاده کن.',
       },
       {
         icon: 'star',
@@ -307,14 +302,12 @@ export const siteContent: SiteContent = {
       {
         icon: 'users',
         title: 'علاقه‌مندان به سفرهای گروهی',
-        description:
-          'برای کسانی که به دنبال پیدا کردن همراه سفر و تجربه سفر مشترک هستند.',
+        description: 'برای کسانی که به دنبال پیدا کردن همراه سفر و تجربه سفر مشترک هستند.',
       },
       {
         icon: 'flag',
         title: 'برگزارکنندگان مستقل تور',
-        description:
-          'برای افرادی که می‌خواهند تورهای خود را معرفی و منتشر کنند و ثبت‌نام دریافت کنند.',
+        description: 'برای افرادی که می‌خواهند تورهای خود را معرفی و منتشر کنند و ثبت‌نام دریافت کنند.',
       },
       {
         icon: 'store',
@@ -326,7 +319,6 @@ export const siteContent: SiteContent = {
   },
   benefits: {
     id: 'benefits',
-    index: '۰۵',
     title: 'چرا همسفر؟',
     description:
       'هدف همسفر این است که به‌جای پراکندگی تجربه سفر میان ابزارها و منابع مختلف، ارتباط میان اطلاعات، خدمات و برنامه‌ریزی سفر را ساده‌تر کند.',
@@ -355,7 +347,7 @@ export const siteContent: SiteContent = {
   },
   faq: {
     id: 'faq',
-    index: '۰۶',
+    index: '۰۵',
     title: 'سؤالات متداول',
     items: [
       {

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-server
+preview
+archive
+artifacts
+uploads
+.taste-skill
+public
+package-lock.json

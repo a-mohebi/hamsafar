@@ -1,0 +1,122 @@
+/* ═══ فوتر ═════════════════════════════════════════════ */
+
+.footer {
+  --color-focus: var(--color-focus-invert);
+  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(60% 80% at 88% 0%, rgba(22, 139, 210, 0.18), transparent 60%),
+    radial-gradient(40% 60% at 8% 100%, rgba(245, 184, 46, 0.07), transparent 65%), var(--color-ink-deep);
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.footer .brand {
+  color: var(--color-on-dark);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.footer__slogan {
+  margin-top: var(--space-2);
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer__nav {
+  flex: 1 1 18rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.78);
+  transition: color var(--duration-fast) ease;
+}
+
+.footer__links a:hover {
+  color: var(--color-gold);
+}
+
+.footer__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.05rem;
+  border: 1px solid var(--color-border-invert);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  transition:
+    border-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    background-color var(--duration-base) ease;
+}
+
+.footer__top:hover {
+  border-color: rgba(99, 194, 242, 0.5);
+  background-color: rgba(99, 194, 242, 0.1);
+  color: var(--color-white);
+}
+
+.footer__top-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.footer__top:hover .footer__top-icon {
+  transform: translateY(-2px);
+}
+
+.footer__base {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-small, 0.9rem);
+}
+
+.footer__social a {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer__social a:hover,
+.footer__social a:focus-visible {
+  color: var(--color-white);
+}
+
+.footer__copyright {
+  font-size: var(--text-micro);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (max-width: 640px) {
+  .footer__top {
+    width: 100%;
+    justify-content: center;
+  }
+}

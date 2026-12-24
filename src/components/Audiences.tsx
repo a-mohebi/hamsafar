@@ -9,7 +9,9 @@ export function Audiences() {
     <section id={audiences.id} className="section section--ice">
       <div className="container">
         <header className="section__header" data-reveal>
-          <span className="section__index" aria-hidden="true">{audiences.index}</span>
+          <span className="section__index" aria-hidden="true">
+            {audiences.index}
+          </span>
           <h2 className="section__title">{audiences.title}</h2>
           <p className="section__description">{audiences.description}</p>
         </header>

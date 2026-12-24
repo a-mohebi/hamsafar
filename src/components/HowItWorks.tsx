@@ -9,7 +9,9 @@ export function HowItWorks() {
     <section id={howItWorks.id} className="section how">
       <div className="container">
         <header className="section__header" data-reveal>
-          <span className="section__index" aria-hidden="true">{howItWorks.index}</span>
+          <span className="section__index" aria-hidden="true">
+            {howItWorks.index}
+          </span>
           <h2 className="section__title">{howItWorks.title}</h2>
           <p className="section__description">{howItWorks.description}</p>
         </header>

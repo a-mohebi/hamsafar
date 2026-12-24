@@ -38,13 +38,20 @@ export function Footer() {
         <div className="footer__base">
           {footer.social.length > 0 && (
             <ul className="footer__social" aria-label="شبکه‌های اجتماعی و تماس">
-              {footer.social.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} target="_blank" rel="noopener noreferrer">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {footer.social.map((link) => {
+                // فقط لینک‌های وب در تب جدید باز می‌شوند؛ mailto: و tel: در همان تب می‌مانند.
+                const external = /^https?:\/\//.test(link.href)
+                return (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           )}
           <p className="footer__copyright">{footer.copyright}</p>

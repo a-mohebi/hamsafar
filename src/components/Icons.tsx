@@ -26,7 +26,9 @@ import {
 export type IconProps = { className?: string }
 
 // همه آیکون‌ها از Lucide می‌آیند تا ضخامت خط و اندازه‌ها در کل صفحه یکدست باشد.
-function createIcon(Component: ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean }>) {
+function createIcon(
+  Component: ComponentType<{ className?: string; strokeWidth?: number; 'aria-hidden'?: boolean }>,
+) {
   return function Icon({ className }: IconProps) {
     return <Component className={className} strokeWidth={1.8} aria-hidden />
   }
@@ -57,13 +59,7 @@ export const RouteIcon = createIcon(Route)
 // نشان برند: کره زمین با مسیر طلایی؛ تا تحویل لوگوی نهایی به‌عنوان نشان موقت استفاده می‌شود.
 export function LogoMarkIcon({ className }: IconProps) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className={className} viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
       <circle cx="16" cy="16" r="10.5" stroke="currentColor" strokeWidth="1.7" opacity="0.9" />
       <path
         d="M16 5.5c3.4 3.1 3.4 17.9 0 21M16 5.5c-3.4 3.1-3.4 17.9 0 21M5.6 16h20.8"
