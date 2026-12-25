@@ -5,12 +5,18 @@ import { Closing } from './components/Closing'
 import { Faq } from './components/Faq'
 import { Features } from './components/Features'
 import { Footer } from './components/Footer'
+import { GuidePage } from './components/GuidePage'
+import { Guides } from './components/Guides'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
+import { guidePath, guides } from './content/guides'
 import { useReveal } from './hooks/useReveal'
 
-export function App() {
+/** path: مسیر صفحه (در مرورگر location.pathname و در پیش‌رندر مسیر هر صفحه). */
+export function App({ path = '/' }: { path?: string }) {
+  const guide = guides.find((item) => guidePath(item.slug) === path || guidePath(item.slug) === `${path}/`)
+  const base = guide ? '/' : ''
   useReveal()
 
   // اسکرول نرم فقط برای کلیک روی لینک‌های داخلی؛ جابه‌جایی با Tab بی‌درنگ می‌ماند.
@@ -50,17 +56,24 @@ export function App() {
       <a className="skip-link" href="#main">
         پرش به محتوای اصلی
       </a>
-      <Navbar />
+      <Navbar base={base} />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Features />
-        <HowItWorks />
-        <Audiences />
-        <Faq />
-        <Closing />
+        {guide ? (
+          <GuidePage guide={guide} />
+        ) : (
+          <>
+            <Hero />
+            <About />
+            <Features />
+            <HowItWorks />
+            <Audiences />
+            <Guides />
+            <Faq />
+            <Closing />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer base={base} />
     </>
   )
 }

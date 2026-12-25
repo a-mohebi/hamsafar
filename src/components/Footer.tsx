@@ -1,7 +1,9 @@
+import { guidePath, guides } from '../content/guides'
 import { siteContent } from '../content/site'
 import { ArrowUpIcon, LogoMarkIcon } from './Icons'
 
-export function Footer() {
+/** base: روی صفحات راهنما '/' است تا لینک‌های بخش‌ها به صفحه اصلی برگردند. */
+export function Footer({ base = '' }: { base?: string }) {
   const { brand, footer } = siteContent
 
   return (
@@ -9,7 +11,7 @@ export function Footer() {
       <div className="container">
         <div className="footer__inner">
           <div className="footer__brand">
-            <a className="brand" href="#top">
+            <a className="brand" href={base ? '/' : '#top'}>
               {brand.logo ? (
                 <img className="brand__logo" src={brand.logo.src} alt="" />
               ) : (
@@ -25,10 +27,22 @@ export function Footer() {
             <ul className="footer__links">
               {footer.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+                  <a href={`${base}${link.href}`}>{link.label}</a>
                 </li>
               ))}
             </ul>
+            {guides.length > 0 && (
+              <>
+                <p className="footer__heading">راهنمای سفر</p>
+                <ul className="footer__links">
+                  {guides.map((guide) => (
+                    <li key={guide.slug}>
+                      <a href={guidePath(guide.slug)}>{guide.shortTitle}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </nav>
           <a className="footer__top" href="#top">
             بازگشت به بالای صفحه

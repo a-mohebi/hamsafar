@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { siteContent } from '../content/site'
 import { ArrowLeftIcon, CloseIcon, LogoMarkIcon, MenuIcon } from './Icons'
 
-export function Navbar() {
+/** base: روی صفحات راهنما '/' است تا لینک‌های بخش‌ها به صفحه اصلی برگردند. */
+export function Navbar({ base = '' }: { base?: string }) {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeHref, setActiveHref] = useState('')
@@ -87,7 +88,11 @@ export function Navbar() {
         <span style={{ transform: `scaleX(${progress})` }} />
       </span>
       <div className="container navbar__inner">
-        <a className="brand" href="#top" aria-label={`${brand.name}، بازگشت به ابتدای صفحه`}>
+        <a
+          className="brand"
+          href={base ? '/' : '#top'}
+          aria-label={base ? `${brand.name}، صفحه اصلی` : `${brand.name}، بازگشت به ابتدای صفحه`}
+        >
           {brand.logo ? (
             <img className="brand__logo" src={brand.logo.src} alt="" />
           ) : (
@@ -115,7 +120,7 @@ export function Navbar() {
             {nav.links.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
+                  href={`${base}${link.href}`}
                   aria-current={activeHref === link.href ? 'true' : undefined}
                   onClick={() => setIsOpen(false)}
                 >
@@ -126,7 +131,7 @@ export function Navbar() {
           </ul>
           <a
             className="button button--primary navbar__action"
-            href={nav.action.href}
+            href={`${base}${nav.action.href}`}
             onClick={() => setIsOpen(false)}
           >
             {nav.action.label}

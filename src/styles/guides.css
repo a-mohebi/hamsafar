@@ -1,0 +1,200 @@
+/* ═══ راهنماها: فهرست در صفحه اصلی و صفحه هر راهنما ═══ */
+
+.guides-section {
+  background: linear-gradient(180deg, #f7fbff 0%, var(--color-white) 100%);
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.guide-card a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) ease;
+}
+
+.guide-card a:hover {
+  border-color: rgba(22, 139, 210, 0.35);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
+}
+
+.guide-card__title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-heading);
+}
+
+.guide-card__text {
+  flex: 1;
+  font-size: var(--text-small);
+  line-height: 1.95;
+}
+
+.guide-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--color-azure-deep);
+}
+
+/* ── صفحه راهنما ── */
+
+.guide {
+  padding-block: calc(var(--navbar-height) + clamp(2rem, 5vw, 3.5rem)) var(--section-space);
+  background:
+    radial-gradient(50% 30% at 100% 0%, rgba(22, 139, 210, 0.1), transparent 70%), var(--color-white);
+}
+
+.guide__inner {
+  max-width: 46rem;
+}
+
+.guide__breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  font-size: var(--text-micro);
+  list-style: none;
+  color: var(--color-text);
+}
+
+.guide__breadcrumb li + li::before {
+  content: '‹';
+  margin-inline-end: 0.4rem;
+  color: var(--color-border-strong);
+}
+
+.guide__breadcrumb a {
+  color: var(--color-azure-deep);
+}
+
+.guide__header {
+  margin-block: var(--space-5) var(--space-6);
+}
+
+.guide__title {
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.guide__meta {
+  margin-top: var(--space-3);
+  font-size: var(--text-micro);
+  color: var(--color-text);
+}
+
+.guide__body {
+  font-size: 1.0625rem;
+  line-height: 2.05;
+}
+
+.guide__lead {
+  margin-bottom: var(--space-4);
+  font-size: 1.125rem;
+  color: var(--color-text-strong);
+}
+
+.guide__section {
+  margin-top: var(--space-7);
+}
+
+.guide__section h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--color-heading);
+}
+
+.guide__section p + p,
+.guide__section p + ul,
+.guide__section p + ol {
+  margin-top: var(--space-3);
+}
+
+.guide__section ul,
+.guide__section ol {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.4rem;
+}
+
+.guide__section ul {
+  list-style: disc;
+}
+
+.guide__section ol {
+  list-style: persian;
+}
+
+.guide__section li::marker {
+  color: var(--color-azure);
+}
+
+.guide__cta {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  margin-top: var(--space-8);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid rgba(22, 139, 210, 0.22);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, #f4f9fe, #eaf4fd);
+}
+
+.guide__related {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.guide__related h2 {
+  margin-bottom: var(--space-3);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.guide__related ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.guide__related a {
+  color: var(--color-azure-deep);
+  font-weight: 600;
+}
+
+.footer__heading {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  color: var(--color-on-dark-muted);
+}
