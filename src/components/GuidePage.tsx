@@ -1,5 +1,5 @@
 import type { Guide } from '../content/guides'
-import { guidePath, guides } from '../content/guides'
+import { guidePath, guideReadingMinutes, guides } from '../content/guides'
 import { siteContent } from '../content/site'
 import { toPersianDigits } from '../utils/digits'
 import { ArrowLeftIcon } from './Icons'
@@ -42,7 +42,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               </>
             )}
             {'، '}
-            {toPersianDigits(guide.readingMinutes)} دقیقه مطالعه
+            {toPersianDigits(guideReadingMinutes(guide))} دقیقه مطالعه
           </p>
         </header>
 

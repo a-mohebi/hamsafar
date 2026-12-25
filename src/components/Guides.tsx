@@ -1,4 +1,4 @@
-import { guidePath, guides } from '../content/guides'
+import { guidePath, guideReadingMinutes, guides } from '../content/guides'
 import { siteContent } from '../content/site'
 import { toPersianDigits } from '../utils/digits'
 import { ArrowLeftIcon } from './Icons'
@@ -25,7 +25,7 @@ export function Guides() {
                 <h3 className="guide-card__title">{guide.title}</h3>
                 <p className="guide-card__text">{guide.description}</p>
                 <span className="guide-card__more">
-                  خواندن راهنما ({toPersianDigits(guide.readingMinutes)} دقیقه)
+                  خواندن راهنما ({toPersianDigits(guideReadingMinutes(guide))} دقیقه)
                   <ArrowLeftIcon className="button__icon" />
                 </span>
               </a>
