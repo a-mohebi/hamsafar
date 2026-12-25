@@ -16,6 +16,8 @@ export type Link = { label: string; href: string }
 export type Action = Link & { variant: 'primary' | 'secondary' }
 
 export type SiteContent = {
+  /** تاریخ آخرین تغییر محتوایی سایت (YYYY-MM-DD) برای lastmod در sitemap؛ فقط بعد از ویرایش واقعی محتوا عوض شود. */
+  updated: string
   brand: {
     name: string
     slogan: string
@@ -105,6 +107,7 @@ export type SiteContent = {
 
 // تصاویر استفاده‌شده در پوشه public/images هستند و نسخه اصلی آن‌ها در پوشه archive/images نگه‌داری می‌شود؛ لوگو تا تحویل فایل واقعی خالی است.
 export const siteContent: SiteContent = {
+  updated: '2026-12-25',
   brand: {
     name: 'همسفر',
     slogan: 'همسفر، بهترین همسفر',

@@ -58,6 +58,24 @@
   color: var(--color-azure-deep);
 }
 
+.guides-section__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: var(--space-5);
+  color: var(--color-azure-deep);
+  font-weight: 700;
+}
+
+.guides-section__all:hover {
+  color: var(--color-navy);
+}
+
+.guides-hub .guide__lead {
+  margin-bottom: 0;
+}
+
 /* ── صفحه راهنما ── */
 
 .guide {
@@ -206,9 +224,15 @@
 }
 
 .footer__heading {
-  margin-top: var(--space-4);
-  margin-bottom: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: var(--space-3);
   font-size: var(--text-micro);
   font-weight: 700;
   color: var(--color-on-dark-muted);
+}
+
+.footer__heading:hover {
+  color: var(--color-white);
 }

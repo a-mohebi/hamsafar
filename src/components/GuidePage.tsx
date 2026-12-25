@@ -25,7 +25,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
               <a href="/">{siteContent.brand.name}</a>
             </li>
             <li>
-              <a href="/#guides">راهنمای سفر</a>
+              <a href="/guides/">راهنمای سفر</a>
             </li>
             <li aria-current="page">{guide.shortTitle}</li>
           </ol>

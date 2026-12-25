@@ -33,7 +33,9 @@ export function Footer({ base = '' }: { base?: string }) {
             </ul>
             {guides.length > 0 && (
               <>
-                <p className="footer__heading">راهنمای سفر</p>
+                <a className="footer__heading" href="/guides/">
+                  راهنمای سفر
+                </a>
                 <ul className="footer__links">
                   {guides.map((guide) => (
                     <li key={guide.slug}>

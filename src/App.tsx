@@ -7,6 +7,7 @@ import { Features } from './components/Features'
 import { Footer } from './components/Footer'
 import { GuidePage } from './components/GuidePage'
 import { Guides } from './components/Guides'
+import { GuidesPage } from './components/GuidesPage'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Navbar } from './components/Navbar'
@@ -15,8 +16,11 @@ import { useReveal } from './hooks/useReveal'
 
 /** path: مسیر صفحه (در مرورگر location.pathname و در پیش‌رندر مسیر هر صفحه). */
 export function App({ path = '/' }: { path?: string }) {
-  const guide = guides.find((item) => guidePath(item.slug) === path || guidePath(item.slug) === `${path}/`)
-  const base = guide ? '/' : ''
+  const isGuidesHub = path === '/guides' || path === '/guides/'
+  const guide = isGuidesHub
+    ? undefined
+    : guides.find((item) => guidePath(item.slug) === path || guidePath(item.slug) === `${path}/`)
+  const base = guide || isGuidesHub ? '/' : ''
   useReveal()
 
   // اسکرول نرم فقط برای کلیک روی لینک‌های داخلی؛ جابه‌جایی با Tab بی‌درنگ می‌ماند.
@@ -58,7 +62,9 @@ export function App({ path = '/' }: { path?: string }) {
       </a>
       <Navbar base={base} />
       <main id="main" tabIndex={-1}>
-        {guide ? (
+        {isGuidesHub ? (
+          <GuidesPage />
+        ) : guide ? (
           <GuidePage guide={guide} />
         ) : (
           <>

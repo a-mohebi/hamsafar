@@ -32,6 +32,10 @@ export function Guides() {
             </li>
           ))}
         </ul>
+        <a className="guides-section__all" href="/guides/">
+          مشاهده همه راهنماهای سفر
+          <ArrowLeftIcon className="button__icon" />
+        </a>
       </div>
     </section>
   )
