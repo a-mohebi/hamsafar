@@ -4,8 +4,14 @@ import { siteContent } from '../content/site'
 import { toPersianDigits } from '../utils/digits'
 import { ArrowLeftIcon } from './Icons'
 
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso))
+const dateFormatter = new Intl.DateTimeFormat('fa-IR', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  // تاریخ‌ها فقط تاریخ هستند (YYYY-MM-DD)؛ UTC باعث می‌شود خروجی سرور و مرورگر یکی باشد.
+  timeZone: 'UTC',
+})
+const formatDate = (iso: string) => dateFormatter.format(new Date(iso))
 
 export function GuidePage({ guide }: { guide: Guide }) {
   const related = guides.filter((item) => item.slug !== guide.slug)
