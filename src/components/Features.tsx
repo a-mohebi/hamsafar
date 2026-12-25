@@ -15,6 +15,7 @@ export function Features() {
           <h2 className="section__title">{features.title}</h2>
           <p className="section__description">{features.description}</p>
         </header>
+        {features.note && <p className="section__note">{features.note}</p>}
         <ul className="features-grid">
           {features.items.map((item, index) => {
             const ItemIcon = icons[item.icon]

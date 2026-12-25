@@ -24,7 +24,7 @@
 
 - `/` — صفحه اصلی تک‌صفحه‌ای (معرفی، امکانات، نحوه کار، مخاطبان، راهنماها، سؤالات متداول)
 - `/guides/` — فهرست راهنماهای سفر
-- `/guides/<slug>/` — هر راهنما (اکنون دو راهنما: پیدا کردن همسفر مطمئن و چک‌لیست برنامه‌ریزی سفر)
+- `/guides/<slug>/` — هر راهنما (اکنون پنج راهنما: پیدا کردن همسفر مطمئن، چک‌لیست برنامه‌ریزی سفر، مدیریت بودجه سفر، سفر انفرادی و تقسیم هزینه‌های سفر)
 - `404.html` — صفحه خطای `noindex` برای آدرس‌های ناشناخته
 
 ## شروع سریع
@@ -79,7 +79,7 @@ npm run preview        # مشاهده خروجی بیلد
 │  ├─ App.tsx                  # مسیردهی ساده: صفحه اصلی، /guides/، /guides/<slug>/ و ۴۰۴
 │  ├─ entry-server.tsx         # ورودی پیش‌رندر
 │  └─ main.tsx                 # ورودی مرورگر و hydrate
-└─ .github/workflows/build.yml # CI: lint، format:check، build و Lighthouse CI
+└─ .github/workflows/build.yml # CI: lint، format:check، build، check:dist و Lighthouse CI
 ```
 
 ## تنظیم دامنه (مهم برای سئو)
@@ -128,9 +128,9 @@ SITE_URL=https://example.ir
 
 - **ESLint** (flat config در `eslint.config.js`) با قواعد TypeScript، React Hooks و React Refresh.
 - **Prettier** (`.prettierrc.json`): بدون سمیکالن، نقل‌قول تک، عرض خط ۱۱۰.
-- **بررسی خروجی بیلد** (`scripts/check-dist.mjs` با دستور `npm run check:dist`): وجود صفحات، نبود جای‌نگهدارها، title/description، canonical و `og:url` (بر اساس `SITE_URL`)، `twitter:image:alt`، `article:author`، `noindex` صفحه ۴۰۴، اعتبار JSON-LD، لینک‌ها و فایل‌های داخلی، `sitemap.xml`، `robots.txt` و `llms.txt` را بدون وابستگی بیرونی بررسی می‌کند. اگر `SITE_URL` تنظیم نشده باشد حالت نسبی را انتظار دارد.
-- **Lighthouse CI** (`lighthouserc.json`): سه اجرا روی `dist`؛ دسترس‌پذیری حداقل ۰٫۹۵ (خطا) و عملکرد/سئو/بهترین‌روش‌ها حداقل ۰٫۹ (هشدار). فایل `404.html` عمداً از این بررسی مستثنا است چون با `noindex` ساخته می‌شود و امتیاز سئوی آن طبیعی پایین است (به‌جای آن `npm run check:dist` نبودن canonical و داشتن `noindex` را چک می‌کند).
-- ورک‌فلو `.github/workflows/build.yml` (روی Node نسخه `.nvmrc`) در هر push/PR ابتدا lint، format:check، build و `check:dist` را اجرا می‌کند و سپس Lighthouse CI را روی خروجی بیلد می‌گیرد. آدرس `SITE_URL` در هر دو مرحله build و check از متغیر مخزن خوانده می‌شود.
+- **بررسی خروجی بیلد** (`scripts/check-dist.mjs` با دستور `npm run check:dist`): وجود صفحات، نبود جای‌نگهدارها، title/description، canonical و `og:url` (بر اساس `SITE_URL`)، `twitter:image:alt`، `noindex` صفحه ۴۰۴، اعتبار JSON-LD، لینک‌ها و فایل‌های داخلی، `sitemap.xml`، `robots.txt` و `llms.txt` را بدون وابستگی بیرونی بررسی می‌کند. اگر `SITE_URL` تنظیم نشده باشد حالت نسبی را انتظار دارد.
+- **Lighthouse CI** (`lighthouserc.json`): سه اجرا روی همه صفحات `dist` (سقف کشف آدرس ۲۰ صفحه)؛ دسترس‌پذیری حداقل ۰٫۹۵ (خطا) و عملکرد/سئو/بهترین‌روش‌ها حداقل ۰٫۹ (هشدار). فایل `404.html` عمداً از این بررسی مستثنا است چون با `noindex` ساخته می‌شود و امتیاز سئوی آن طبیعی پایین است (به‌جای آن `npm run check:dist` نبودن canonical و داشتن `noindex` را چک می‌کند). گزارش‌ها در `.lighthouseci/reports` ذخیره می‌شوند (بدون آپلود در فضای عمومی) و در CI به‌صورت آرتیفکت `lighthouse-reports` در دسترس‌اند.
+- ورک‌فلو `.github/workflows/build.yml` (روی Node نسخه `.nvmrc`) در هر push/PR ابتدا lint، format:check، build و `check:dist` را اجرا می‌کند و سپس Lighthouse CI را روی خروجی بیلد می‌گیرد و گزارش‌های آن را (حتی در صورت خطا) به‌صورت آرتیفکت `lighthouse-reports` آپلود می‌کند. آدرس `SITE_URL` در هر دو مرحله build و check از متغیر مخزن خوانده می‌شود.
 
 ## انتشار
 

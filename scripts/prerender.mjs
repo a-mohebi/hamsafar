@@ -221,7 +221,6 @@ for (const guide of guides) {
     head: [
       `<meta property="article:published_time" content="${guide.published}" />`,
       `<meta property="article:modified_time" content="${guide.updated}" />`,
-      siteUrl && `<meta property="article:author" content="${siteUrl}/#organization" />`,
       ldScript([organization, article, breadcrumb].filter(Boolean)),
     ],
   })

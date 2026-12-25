@@ -13,7 +13,9 @@ export function Navbar({ base = '' }: { base?: string }) {
   const { brand, nav } = siteContent
 
   useEffect(() => {
+    // فقط لینک‌های بخش‌های همین صفحه (#...) در IntersectionObserver شرکت می‌کنند؛ لینک‌هایی مثل /guides/ صفحه جدا هستند.
     const targets = nav.links
+      .filter((link) => link.href.startsWith('#'))
       .map((link) => document.querySelector<HTMLElement>(link.href))
       .filter((target): target is HTMLElement => target !== null)
 
@@ -117,17 +119,20 @@ export function Navbar({ base = '' }: { base?: string }) {
 
         <nav id="navbar-menu" className={`navbar__menu${isOpen ? ' is-open' : ''}`} aria-label="ناوبری اصلی">
           <ul className="navbar__links">
-            {nav.links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={`${base}${link.href}`}
-                  aria-current={activeHref === link.href ? 'true' : undefined}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {nav.links.map((link) => {
+              const isSection = link.href.startsWith('#')
+              return (
+                <li key={link.href}>
+                  <a
+                    href={isSection ? `${base}${link.href}` : link.href}
+                    aria-current={isSection && activeHref === link.href ? 'true' : undefined}
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              )
+            })}
           </ul>
           <a
             className="button button--primary navbar__action"

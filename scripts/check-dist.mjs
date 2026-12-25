@@ -258,13 +258,6 @@ for (const file of htmlFiles) {
     if (!isValidDate(getMeta('article:published_time')))
       fail(pageRel, 'متای article:published_time معتبر نیست')
     if (!isValidDate(getMeta('article:modified_time'))) fail(pageRel, 'متای article:modified_time معتبر نیست')
-    const authorMeta = getMeta('article:author')
-    if (siteUrl) {
-      if (authorMeta !== `${siteUrl}/#organization`)
-        fail(pageRel, `article:author باید ${siteUrl}/#organization باشد`)
-    } else if (authorMeta !== undefined) {
-      fail(pageRel, 'بدون SITE_URL نباید article:author ساخته شود')
-    }
   }
 
   // ── ۴) لینک‌ها و فایل‌های داخلی ──
