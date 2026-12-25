@@ -9,3 +9,4 @@ artifacts
 dist-server
 .taste-skill
 uploads
+.lighthouseci

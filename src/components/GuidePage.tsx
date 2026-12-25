@@ -34,7 +34,13 @@ export function GuidePage({ guide }: { guide: Guide }) {
         <header className="guide__header">
           <h1 className="guide__title">{guide.title}</h1>
           <p className="guide__meta">
-            <time dateTime={guide.updated}>به‌روزرسانی: {formatDate(guide.updated)}</time>
+            <time dateTime={guide.published}>انتشار: {formatDate(guide.published)}</time>
+            {guide.updated !== guide.published && (
+              <>
+                {'، '}
+                <time dateTime={guide.updated}>به‌روزرسانی: {formatDate(guide.updated)}</time>
+              </>
+            )}
             {'، '}
             {toPersianDigits(guide.readingMinutes)} دقیقه مطالعه
           </p>

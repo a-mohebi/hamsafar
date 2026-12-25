@@ -29,7 +29,7 @@
 
 ## شروع سریع
 
-پیش‌نیاز: Node.js و npm.
+پیش‌نیاز: Node.js (نسخه ۲۲؛ همان مقدار `.nvmrc` و سازگار با `engines` در `package.json`) و npm.
 
 ```bash
 npm install
@@ -40,13 +40,14 @@ npm run preview        # مشاهده خروجی بیلد
 
 سایر دستورها:
 
-| دستور                  | کار                                                |
-| ---------------------- | -------------------------------------------------- |
-| `npm run typecheck`    | بررسی تایپ‌ها                                      |
-| `npm run lint`         | ESLint                                             |
-| `npm run format`       | قالب‌بندی با Prettier                              |
-| `npm run format:check` | بررسی قالب‌بندی                                    |
-| `npm run lighthouse`   | Lighthouse CI روی خروجی `dist` (نیاز به بیلد قبلی) |
+| دستور                  | کار                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `npm run typecheck`    | بررسی تایپ‌ها                                                                    |
+| `npm run lint`         | ESLint                                                                           |
+| `npm run format`       | قالب‌بندی با Prettier                                                            |
+| `npm run format:check` | بررسی قالب‌بندی                                                                  |
+| `npm run check:dist`   | بررسی لینک‌ها، متا، JSON-LD، sitemap و llms.txt خروجی `dist` (نیاز به بیلد قبلی) |
+| `npm run lighthouse`   | Lighthouse CI روی خروجی `dist` (نیاز به بیلد قبلی)                               |
 
 ## تکنولوژی
 
@@ -67,6 +68,8 @@ npm run preview        # مشاهده خروجی بیلد
 │  ├─ images/                  # تصاویر هیرو، بخش‌ها و og-image
 │  └─ …                        # favicon، آیکون‌ها و site.webmanifest
 ├─ scripts/prerender.mjs       # پیش‌رندر صفحات، متا، JSON-LD، sitemap، robots و llms.txt
+├─ scripts/check-dist.mjs      # بررسی خودکار خروجی dist (لینک‌ها، متا، JSON-LD، sitemap، llms.txt)
+├─ .nvmrc                      # نسخه Node برای CI و محیط محلی (۲۲)
 ├─ src/
 │  ├─ components/              # بخش‌های صفحه اصلی، صفحات راهنما و ۴۰۴
 │  ├─ content/                 # site.ts (همه متن‌ها) و guides.ts (راهنماها)
@@ -111,7 +114,7 @@ SITE_URL=https://example.ir
 
 - برای راهنمای جدید یک آیتم به آرایه `guides` اضافه کنید؛ `slug` انگلیسی و بدون فاصله باشد.
 - `metaTitle` حدود ۵۰ تا ۶۰ نویسه با نام برند در انتها و هم‌راستا با H1، و `description` حدود ۱۲۰ تا ۱۶۰ نویسه.
-- با هر ویرایش محتوایی تاریخ `updated` را عوض کنید.
+- تاریخ انتشار (`published`) در بالای هر راهنما نمایش داده می‌شود و در صورت تفاوت با `updated`، «به‌روزرسانی» هم کنار آن می‌آید؛ در داده ساختاریافته Article (`datePublished`/`dateModified`) و متاهای `article:published_time`/`article:modified_time` هم همین دو تاریخ می‌آیند. هنگام ویرایش محتوایی `updated` را عوض کنید.
 - روی هاست، آدرس بدون اسلش پایانی (`/guides/x`) را با ریدایرکت ۳۰۱ به `/guides/x/` بفرستید.
 
 ## تصاویر
@@ -125,8 +128,9 @@ SITE_URL=https://example.ir
 
 - **ESLint** (flat config در `eslint.config.js`) با قواعد TypeScript، React Hooks و React Refresh.
 - **Prettier** (`.prettierrc.json`): بدون سمیکالن، نقل‌قول تک، عرض خط ۱۱۰.
-- **Lighthouse CI** (`lighthouserc.json`): سه اجرا روی `dist`؛ دسترس‌پذیری حداقل ۰٫۹۵ (خطا) و عملکرد/سئو/بهترین‌روش‌ها حداقل ۰٫۹ (هشدار).
-- ورک‌فلو `.github/workflows/build.yml` در هر push/PR ابتدا lint و format:check و build را اجرا می‌کند و سپس Lighthouse CI را روی خروجی بیلد می‌گیرد.
+- **بررسی خروجی بیلد** (`scripts/check-dist.mjs` با دستور `npm run check:dist`): وجود صفحات، نبود جای‌نگهدارها، title/description، canonical و `og:url` (بر اساس `SITE_URL`)، `twitter:image:alt`، `article:author`، `noindex` صفحه ۴۰۴، اعتبار JSON-LD، لینک‌ها و فایل‌های داخلی، `sitemap.xml`، `robots.txt` و `llms.txt` را بدون وابستگی بیرونی بررسی می‌کند. اگر `SITE_URL` تنظیم نشده باشد حالت نسبی را انتظار دارد.
+- **Lighthouse CI** (`lighthouserc.json`): سه اجرا روی `dist`؛ دسترس‌پذیری حداقل ۰٫۹۵ (خطا) و عملکرد/سئو/بهترین‌روش‌ها حداقل ۰٫۹ (هشدار). فایل `404.html` عمداً از این بررسی مستثنا است چون با `noindex` ساخته می‌شود و امتیاز سئوی آن طبیعی پایین است (به‌جای آن `npm run check:dist` نبودن canonical و داشتن `noindex` را چک می‌کند).
+- ورک‌فلو `.github/workflows/build.yml` (روی Node نسخه `.nvmrc`) در هر push/PR ابتدا lint، format:check، build و `check:dist` را اجرا می‌کند و سپس Lighthouse CI را روی خروجی بیلد می‌گیرد. آدرس `SITE_URL` در هر دو مرحله build و check از متغیر مخزن خوانده می‌شود.
 
 ## انتشار
 
