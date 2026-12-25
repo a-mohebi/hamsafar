@@ -58,7 +58,7 @@ const organization = {
   ...(orgId && { '@id': orgId }),
   name: siteContent.brand.name,
   slogan: siteContent.brand.slogan,
-  description: siteContent.hero.paragraphs[0],
+  description: siteContent.brand.description,
   logo: { '@type': 'ImageObject', url: absolute('/icon-512.png'), width: 512, height: 512 },
   ...(siteUrl && { url: `${siteUrl}/` }),
   ...(sameAs.length > 0 && { sameAs }),
@@ -106,7 +106,7 @@ const setTag = (html, pattern, replacement) => {
   return html.replace(pattern, replacement)
 }
 
-function buildPage({ pagePath, head, title, description, ogType }) {
+function buildPage({ pagePath, head, title, description, ogType, noindex = false }) {
   let html = template.replaceAll('%SITE_URL%', siteUrl)
   if (title) {
     const t = escapeHtml(title)
@@ -127,7 +127,9 @@ function buildPage({ pagePath, head, title, description, ogType }) {
       .replace(/\s*<!--[^>]*هیرو[^>]*-->/, '')
       .replace(/\s*<link\s+rel="preload"\s+as="image"[^>]*\/>/g, '')
   }
-  const pageUrl = siteUrl && `${siteUrl}${pagePath}`
+  if (noindex) html = setTag(html, /(<meta name="robots" content=")[^"]*/, '$1noindex, follow')
+  // صفحه ۴۰۴ آدرس ثابتی ندارد؛ canonical و og:url نمی‌گیرد.
+  const pageUrl = !noindex && siteUrl && `${siteUrl}${pagePath}`
   const tags = [
     fontPreload,
     pageUrl && `<link rel="canonical" href="${escapeHtml(pageUrl)}" />`,
@@ -260,7 +262,7 @@ const llms = [
   '',
   `> ${siteContent.brand.slogan}`,
   '',
-  siteContent.hero.paragraphs[0],
+  siteContent.brand.description,
   '',
   'همسفر در حال طراحی و توسعه است و زمان عرضه نسخه اول پس از نهایی شدن اعلام می‌شود. فرم فهرست انتظار هنوز فعال نشده است.',
   '',
@@ -276,5 +278,19 @@ const llms = [
 ].join('\n')
 await writeFile(path.join(dist, 'llms.txt'), `${llms}\n`)
 
+// ── صفحه ۴۰۴ ──
+// بیشتر میزبان‌های استاتیک (Netlify، Cloudflare Pages، GitHub Pages، Vercel) این فایل را برای آدرس‌های ناموجود با کد ۴۰۴ برمی‌گردانند؛
+// بدون آن، آدرس اشتباه صفحه اصلی را نشان می‌دهد و برای گوگل «soft 404» می‌شود.
+await writeFile(
+  path.join(dist, '404.html'),
+  buildPage({
+    pagePath: '/404',
+    title: 'صفحه پیدا نشد | همسفر',
+    description: 'صفحه‌ای که دنبالش بودید پیدا نشد. از صفحه اصلی همسفر یا راهنماهای سفر ادامه دهید.',
+    head: [],
+    noindex: true,
+  }),
+)
+
 await rm(serverDir, { recursive: true, force: true })
-console.log(`✓ پیش‌رندر ${guides.length + 2} صفحه انجام شد${siteUrl ? ` برای ${siteUrl}` : ''}`)
+console.log(`✓ پیش‌رندر ${guides.length + 3} صفحه انجام شد${siteUrl ? ` برای ${siteUrl}` : ''}`)

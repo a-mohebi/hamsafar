@@ -21,6 +21,8 @@ export type SiteContent = {
   brand: {
     name: string
     slogan: string
+    /** توضیح سوم‌شخص و خنثی درباره همسفر برای داده ساختاریافته (Organization) و llms.txt */
+    description: string
     logo: ImageAsset | null
   }
   nav: {
@@ -111,6 +113,8 @@ export const siteContent: SiteContent = {
   brand: {
     name: 'همسفر',
     slogan: 'همسفر، بهترین همسفر',
+    description:
+      'همسفر پلتفرم هوشمند سفر در حال ساخت است برای کشف مقصد، مقایسه بلیت و اقامتگاه، برنامه‌ریزی سفر و بودجه با کمک دستیار هوش مصنوعی و پیدا کردن همسفر.',
     logo: null,
   },
   nav: {
